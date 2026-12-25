@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 52 52">
+  <!-- the T is dark on light tabs and light on dark ones -->
+  <style>
+    .t { fill: #121212; }
+    @media (prefers-color-scheme: dark) { .t { fill: #ededed; } }
+  </style>
+  <path d="M39 8h6a11 11 0 0 1 0 22H27v-8h18a3 3 0 0 0 0-6h-6zM27 34h18a11 11 0 0 1 0 22H27v-8h18a3 3 0 0 0 0-6H27z" fill="#f5333f"/>
+  <path class="t" d="M8 8h32v8H28v40h-8V16H8z"/>
+</svg>

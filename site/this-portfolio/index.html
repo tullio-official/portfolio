@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This portfolio | Tullio Bordone</title>
+<meta name="description" content="A modern and simple portfolio website with a page for each project and a background made of its own code.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- what apps show when someone shares the link. set-address.py writes the site's address in here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tullio Bordone">
+<meta property="og:title" content="This portfolio | Tullio Bordone">
+<meta property="og:description" content="A modern and simple portfolio website with a page for each project and a background made of its own code.">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="This portfolio, with the homepage and its code wall">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../code.css">
+<link rel="stylesheet" href="../project.css">
+<!-- what the first screen needs, the heaviest last -->
+<link rel="preload" href="../fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/cakra/cakra.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the first paint waits until the page is whole, so the picture and the title can travel here from the page before -->
+<link rel="expect" href="#ready" blocking="render">
+<!-- the page's own background: what draws it, and what connects it to the switch, which is in the title -->
+<script src="../wall.js" defer></script>
+<script src="background.js" defer></script>
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <canvas class="wall"></canvas>
+    <canvas class="overlay"></canvas>
+  </div>
+  <div class="page">
+    <header class="topbar"><a class="name trim" href="../">Tullio Bordone</a></header>
+    <script src="../projects.js"></script>
+    <script src="../site.js"></script>
+
+    <main class="study">
+      <h1 class="trim drawn" data-drawn="this portfolio" data-switch="Code wall"><span>This portfolio</span></h1>
+      <!-- project.js fills these in from "tags" in projects.js -->
+      <ul class="pills tags" aria-label="Topics"></ul>
+      <p class="lede">This website: a page for each project, and a one-screen homepage with the site’s own code as a background that reacts&nbsp;to&nbsp;the&nbsp;mouse.</p>
+
+      <nav class="lead-links" aria-label="Project links">
+        <a href="https://github.com/tullio-official/portfolio" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+      </nav>
+
+      <figure class="shot lead">
+        <picture>
+          <source media="(max-width: 720px)" srcset="homepage-phone.webp" width="1290" height="1350">
+          <img src="homepage.webp" width="1920" height="1200" alt="The homepage: Tullio’s name, two lines on what he does, and three project cards, with faint code behind everything" fetchpriority="high">
+        </picture>
+        <figcaption>The homepage on a computer</figcaption>
+      </figure>
+
+      <dl class="info">
+        <div>
+          <dt>Context</dt>
+          <dd>Personal project</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>Solo project</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>October to December 2026</dd>
+        </div>
+        <div>
+          <dt>Built with</dt>
+          <dd>
+            <p>HTML, CSS, JavaScript</p>
+            <p class="tools">Figma, Claude Code, Git and GitHub</p>
+          </dd>
+        </div>
+      </dl>
+
+      <section>
+        <h2>The brief</h2>
+        <p>I needed a place to show my coding projects, mostly to people who hire junior developers. I wanted it dark and clean, with one signature effect, and a homepage that fits on one screen without scrolling, like the menu of a video game. The effect was going to be dithering, which draws pictures with small dots, but I ended up not liking it that much. I went with a background made of real code, which is also part of the interface: near a link, the code moves and changes to become part of it.</p>
+      </section>
+
+      <section>
+        <h2>Result</h2>
+        <p>The wall behind the homepage is the site’s own JavaScript, in very faint grey. Around the mouse, the code gets clearer and some letters change. Close to a link in the top bar, like “All my projects”, it turns red, and when the mouse is on the link, the letters fly out and form a ring that spells the link’s name. On a phone, the homepage scrolls like a normal page and the wall lights up under a finger.</p>
+
+        <figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="code-wall-phone.webp" width="960" height="1590">
+            <img src="code-wall.webp" width="1924" height="352" alt="The code wall in three moments: grey code gets clearer around the mouse, code turns red as the mouse gets close to “All my projects”, and red letters form a ring that spells “All my projects” around the link" loading="lazy">
+          </picture>
+          <figcaption>The code around the mouse, close to a link, and as a ring around it</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Process</h2>
+        <ol class="steps">
+          <li>Chose the base: dark background, greys, one accent colour, Plus Jakarta Sans for the text and Cakra for the titles.</li>
+          <li>Learned Figma from zero and designed the homepage in it: top bar, intro, and project cards with a plain screenshot.</li>
+          <li>Tried different directions for a moving background on the homepage, and picked the code.</li>
+          <li>Turned the Figma design into a website with Claude Code.</li>
+          <li>Tried several fonts for the code wall and chose Source Code Pro, because I like it and it has the real phonetic signs for the pronunciation under my name.</li>
+          <li>Added a page for each project, then edited the whole site over many rounds, in Claude Code and Visual Studio Code, until the details were right.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>How I used AI</h2>
+        <p>I designed the website in Figma, then used Claude Code to turn the design into an HTML, CSS and JavaScript website. The first working version took one day.</p>
+        <p>After that came many rounds of editing. I looked at the site in my browser, decided what to change, and made the changes with Claude Code or directly in Visual Studio Code. That’s how I got to the final colours, fonts, top bar and project cards.</p>
+      </section>
+
+      <section>
+        <h2>Reflections</h2>
+        <div class="pair">
+          <div class="for">
+            <h3>Key takeaways</h3>
+            <ul>
+              <li>Figma felt familiar because I know Illustrator well, except for auto layout, which took me a few tries.</li>
+            </ul>
+          </div>
+          <div class="divider"></div>
+          <div class="against">
+            <h3>What didn’t work</h3>
+            <ul>
+              <li>Dithering was the plan for a month, but I dropped it once I started working on it.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <!-- project.js puts the repo's link, once the repo is public, and the song above this, and the next project in here. Without JavaScript this leads back to the list -->
+        <a class="next" href="../#projects">
+          <span class="kicker">Next project</span>
+          <span class="next-title">All my projects</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../project.js"></script>
+  <span id="ready" hidden></span>
+</body>
+</html>

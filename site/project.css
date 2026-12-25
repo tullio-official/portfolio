@@ -1,0 +1,1075 @@
+/* a project's own page: the homepage's fonts, colours and top bar, on a page that scrolls.
+   Spriter Helper is the model: title, tags, one line, links, picture, info, then the story, the repo, the song and the next project.
+   Everything hangs on one line, 240px in: labels and headings on its left, what you read on its right, pictures across both.
+   Phones (720px and under) get one column, the video in place of "Try it", and pictures cut closer. */
+
+html,
+body {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+}
+
+html { scrollbar-color: var(--border-lit) var(--background); }
+
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  /* a title's hidden real name is a little wider than the title, and on a narrow window that would let the page scroll sideways */
+  overflow-x: clip;
+}
+
+/* as wide as the homepage's frame and growing with the window like it, so nothing jumps between the two.
+   The column stays 960px, where the pixel art is sharp, and the text only grows a little */
+.page .topbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0 max(40px, (100% - 1360px) / 2);
+  zoom: var(--bar-scale, 1);
+}
+
+.page .reactive .label {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 200ms;
+}
+
+.page .reactive:hover .label,
+.page .reactive:focus-visible .label { text-decoration-color: currentColor; }
+
+/* the icons have no words to underline, so they take the accent */
+.page .nav .icon { transition: color 200ms; }
+
+.page .reactive:hover .icon,
+.page .reactive:focus-visible .icon { color: var(--accent); }
+
+/* scrolling up brings the bar back, smaller, on its own ground; project.js says when */
+.bar-back .page .topbar,
+.bar-away .page .topbar {
+  position: fixed;
+  top: 4px;
+  transition: transform 320ms var(--ease-out);
+}
+
+.bar-away .page .topbar { transform: translateY(-120%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-back .page .topbar,
+  .bar-away .page .topbar { transition: none; }
+}
+
+.page .topbar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4px 0 0;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+  opacity: 0;
+  transition: opacity 200ms;
+  pointer-events: none;
+}
+
+.bar-back .page .topbar::before,
+.bar-away .page .topbar::before { opacity: 1; }
+
+.page .ipa { transition: opacity 200ms; }
+
+.bar-back .page .ipa,
+.bar-away .page .ipa { opacity: 0; }
+
+/* --- a background of its own ---
+   a page can have one, with the class background-on on its html while it shows. It stands still behind the page, which scrolls over it */
+
+/* keeps the background between the page's colour and its words */
+body { isolation: isolate; }
+
+.background {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  zoom: var(--bar-scale, 1);
+  pointer-events: none;
+}
+
+/* a wall that hangs like a cloth is drawn between the two canvases it's made of otherwise */
+.cloth {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+@media (forced-colors: active) {
+  .cloth { display: none; }
+}
+
+/* a thin dark edge round the letters keeps the words clear of what's behind them */
+.background-on .study,
+.background-on .hint { text-shadow: var(--halo), 0 0 6px var(--background), 0 0 10px var(--background); }
+
+/* not on the filled labels, and not on a title's see-through name */
+.background-on .tags,
+.background-on .drawn > span { text-shadow: none; }
+
+/* with the wall behind it, a link at the top of the page gets a ring instead of a line */
+.background-on:not(.bar-back) .page .reactive .label { text-decoration-color: transparent; }
+
+/* --- the switch for it: the last O of the title ---
+   the dot in the O is the background at rest. project.js makes the O a letter of its own, moves the dot and writes the words beside it */
+
+[data-switch] { isolation: isolate; }
+
+/* the O stays on one line with its dot */
+.ending {
+  font-weight: inherit;
+  white-space: nowrap;
+}
+
+.ending b { font-weight: inherit; }
+
+/* moved closer to the letter before, as the font does inside a word */
+.cakra .round { margin-left: -0.02em; }
+
+/* without Cakra it lies over the o of the plain name */
+html:not(.cakra) .round::before {
+  content: "o";
+  content: "o" / "";
+  margin-left: -0.655em;
+}
+
+/* the O lights up as the background bursts out of it, and cools down while it comes back */
+.background-on .round { color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .round { transition: color 900ms 700ms; }
+  .background-on .round { transition: color 180ms 90ms; }
+}
+
+/* a point in the middle of the O, measured from the line the letters stand on, so it's in the same place in every browser */
+.hole {
+  --across: 0.371em;
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+  vertical-align: 0.35em;
+}
+
+html:not(.cakra) .hole {
+  --across: 0.3275em;
+  vertical-align: 0.268em;
+}
+
+/* as large as the whole O, and a little more for fingers */
+.switch {
+  position: absolute;
+  z-index: 2;
+  top: -0.36em;
+  left: calc(-1 * var(--across) - 0.36em);
+  width: 0.72em;
+  height: 0.72em;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+}
+
+.switch:focus-visible { outline-offset: 3px; }
+
+/* the dot is drawn, because a box can't be put between two pixels and would sit off centre */
+.dot {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(-1 * var(--across));
+  pointer-events: none;
+}
+
+/* what a click does, on two lines, and an arrow that turns back from their end to the O. All of it is measured in the title's own size, so together it's as tall as the letters */
+.hint {
+  position: absolute;
+  top: calc(50% - 0.35em);
+  left: calc(100% + 0.16em);
+  width: 1.2em;
+  height: 0.7em;
+  text-align: left;
+  pointer-events: none;
+}
+
+.hint.out { pointer-events: auto; }
+
+.hint .words {
+  position: absolute;
+  /* the top of the T, not of its line */
+  top: -0.329em;
+  left: 0;
+  font: 500 0.225em / 1.267 var(--mono);
+  white-space: pre;
+}
+
+.hint .arrow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1.396em;
+  height: 0.344em;
+  font-size: inherit;
+  fill: none;
+  stroke: currentColor;
+  opacity: 0;
+}
+
+.hint .down { display: none; }
+
+.hint.out .arrow { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hint .arrow { transition: translate 300ms var(--ease-out), opacity 200ms; }
+  /* once the words it starts from are there */
+  .hint.out .arrow { transition-delay: 0ms, 350ms; }
+}
+
+/* under the mouse the arrow leans towards the O */
+@media (hover: hover) {
+  .switch:hover .arrow { translate: -3px 0; }
+}
+
+/* with no room beside the title, it's above it and the arrow points down at the O */
+@media (max-width: 559px), (min-width: 721px) and (max-width: 767px) {
+  .hint {
+    top: calc(50% - 0.867em - 16px);
+    right: calc(50% - 8px);
+    left: auto;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    width: auto;
+    height: 32px;
+  }
+
+  .hint .words {
+    position: static;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: right;
+  }
+
+  .hint .left { display: none; }
+
+  .hint .down {
+    position: static;
+    display: block;
+    width: 16px;
+    height: 32px;
+    stroke-width: 1.3;
+  }
+
+  .switch:hover .arrow { translate: 0 3px; }
+}
+
+/* Windows' high-contrast colours hide the background, so the O is just an O */
+@media (forced-colors: active) {
+  .hole { display: none; }
+}
+
+.study {
+  --column: 960px;
+  --label: 240px;
+  --line: 1px solid var(--border);
+  /* 1 up to a 1440px window, 1.2 on a 2560px one */
+  --type: calc(1 + (var(--bar-scale, 1) - 1) * 0.34);
+  width: min(100%, var(--column));
+  margin: 0 auto;
+  padding: calc(96px + 76px * var(--bar-scale, 1)) 0 0;
+}
+
+.phone-only { display: none !important; }
+
+/* --- header --- */
+
+.study h1 {
+  --leading: calc(64px * var(--type));
+  width: fit-content;
+  margin-top: calc((0.7em - var(--leading)) / 2);
+  margin-bottom: calc((0.7em - var(--leading)) / 2);
+  font-family: var(--display);
+  font-size: calc(80px * var(--type));
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+/* the plain name has small letters that hang below the line, so a title on two lines needs more room */
+html:not(.cakra) .study h1,
+html:not(.cakra) .next-title { --leading: 1.1em; }
+
+/* what the project is, at a glance: the same pills as the languages in the list, a little larger */
+.tags {
+  --pill: calc(26px * var(--type));
+  /* the script fills them in: their line is kept free, so nothing moves */
+  min-height: var(--pill);
+  margin: 36px 0 0;
+}
+
+.lede {
+  margin: 28px 0 0;
+  /* doesn't grow with the window: the column doesn't either, and at this size a sentence of 95 letters still fits on one line */
+  font-size: 21px;
+  line-height: 31px;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.lead-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 32px;
+  font-size: calc(18px * var(--type));
+  font-weight: 600;
+  line-height: calc(28px * var(--type));
+}
+
+/* the one thing to try gets a button */
+.lead-links .try {
+  padding: 9px 22px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms, color 200ms;
+}
+
+/* totemik's button needs JavaScript */
+@media (scripting: none) {
+  button.try { display: none; }
+}
+
+.lead-links .try:hover,
+.lead-links .try:focus-visible {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* --- pictures --- */
+
+.shot { margin: 40px 0 0; }
+
+.shot img,
+.shot video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--background);
+  border: var(--line);
+  border-radius: 4px;
+}
+
+.shot figcaption,
+.diagram figcaption {
+  max-width: calc(720px * var(--type));
+  margin: 16px auto 0;
+  font-size: calc(14px * var(--type));
+  font-style: italic;
+  line-height: calc(20px * var(--type));
+  text-align: center;
+  color: var(--secondary);
+  text-wrap: balance;
+}
+
+/* on a computer a click shows a picture as large as the window */
+.enlarge {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.shot .enlarge img,
+.diagram .enlarge .sheet { transition: border-color 240ms; }
+
+.shot .enlarge:hover img,
+.diagram .enlarge:hover .sheet { border-color: var(--border-lit); }
+
+.viewer {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--background);
+  cursor: zoom-out;
+}
+
+.viewer[open] {
+  display: grid;
+  place-items: center;
+}
+
+.viewer::backdrop { background: var(--background); }
+
+.viewer img {
+  display: block;
+  width: min(100vw - 48px, (100vh - 48px) * var(--shape));
+  height: auto;
+  border-radius: 4px;
+}
+
+/* --- totemik, running in place of its picture --- */
+
+.runs picture { cursor: pointer; }
+.runs picture img { transition: border-color 240ms; }
+.runs picture:hover img { border-color: var(--border-lit); }
+
+.runs { scroll-margin: 32px; }
+
+/* the picture's own size, so nothing moves when one takes the other's place. 22 lines: the longest answer, all the habits, fits whole */
+.terminal {
+  container-type: inline-size;
+  aspect-ratio: 3 / 2;
+  min-height: 440px;
+  overflow-y: auto;
+  padding: 32px 40px;
+  border: var(--line);
+  border-radius: 4px;
+  background: var(--terminal);
+  font-family: var(--mono);
+  font-size: 19px;
+  line-height: 26px;
+  color: var(--body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: text;
+  scrollbar-width: thin;
+  transition: border-color 240ms;
+}
+
+.terminal:focus-within { border-color: var(--border-lit); }
+.terminal:focus-visible { outline-offset: 2px; }
+
+/* lines drawn with spaces, like the totems' bars, shrink to stay whole. Every letter is 0.6em wide, or a hair more in another font */
+.terminal .columns {
+  font-size: min(1em, 100cqi / var(--columns) / 0.605);
+  line-height: 1.37;
+}
+
+.terminal form { display: flex; flex-wrap: wrap; }
+.terminal form[hidden] { display: none; }
+.terminal label { white-space: break-spaces; }
+
+.terminal input {
+  flex: 1 1 8ch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  caret-color: var(--accent);
+}
+
+.terminal .typed { color: var(--text); }
+
+/* a block marks where to type until something is typed */
+.terminal input:placeholder-shown {
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 50% / 0.6em 1.2em;
+  caret-color: transparent;
+}
+
+.terminal input:not(:focus):placeholder-shown { background-image: linear-gradient(var(--border-lit), var(--border-lit)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal input:focus:placeholder-shown { animation: blink 1.1s steps(1) infinite; }
+}
+
+@keyframes blink {
+  50% { background-size: 0 0; }
+}
+
+.terminal button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.terminal .again {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 5px;
+}
+
+/* on touch screens the menu can be tapped */
+.terminal .option { display: block; }
+.terminal .option:disabled { cursor: text; }
+.terminal .option:enabled .key { color: var(--accent); }
+
+/* --- project info --- */
+
+/* one field per row, label on the left: every value starts on the same line and no row leaves a hole beside it */
+.info {
+  margin: 72px 0 0;
+  border-bottom: var(--line);
+}
+
+.info div {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  align-items: start;
+  padding: 16px 0;
+  border-top: var(--line);
+}
+
+/* in the accent for its colour, though nothing here is clickable */
+.info dt {
+  font-family: var(--mono);
+  font-size: calc(14px * var(--type));
+  line-height: calc(24px * var(--type));
+  color: var(--accent);
+}
+
+.info dd {
+  margin: 0;
+  font-size: calc(16px * var(--type));
+  line-height: calc(24px * var(--type));
+  color: var(--text);
+}
+
+.info p { margin: 0; }
+
+/* the languages first, then everything else in grey */
+.info .tools {
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+/* --- sections --- */
+
+.study section {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  margin-top: 104px;
+}
+
+.study h2 {
+  margin: 0;
+  font-size: calc(24px * var(--type));
+  font-weight: 700;
+  line-height: calc(30px * var(--type));
+}
+
+.study section > p,
+.steps li,
+.pair li {
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.study section > p,
+.steps li {
+  font-size: calc(18px * var(--type));
+  line-height: calc(30px * var(--type));
+}
+
+.study section > p {
+  grid-column: 2;
+  margin: 0;
+}
+
+.study section > p + p { margin-top: 20px; }
+
+.study section > .shot {
+  grid-column: 1 / -1;
+  margin-top: 56px;
+}
+
+/* the numbers hang left of the text, so the steps read down the same edge as everything else */
+.steps {
+  grid-column: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 24px 0;
+  border-top: var(--line);
+}
+
+.steps li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.steps li:last-child { padding-bottom: 0; }
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: -48px;
+  font-family: var(--mono);
+  font-size: calc(14px * var(--type));
+  color: var(--secondary);
+}
+
+/* a step's pictures take the whole column, so the pixel art lands on whole screen pixels */
+.steps .shot,
+.steps .diagram {
+  width: var(--column);
+  margin: 40px 0 40px calc(-1 * var(--label));
+}
+
+.steps .shot + .shot { margin-top: 0; }
+
+.diagram .sheet {
+  padding: 32px;
+  border: var(--line);
+  border-radius: 4px;
+}
+
+/* the diagram is black on white: turning it round makes it #ededed on #121212, the page's own colours */
+.diagram img,
+.viewer .turned {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: invert(0.93);
+}
+
+.viewer .turned { width: min(100vw - 80px, (100vh - 80px) * var(--shape)); }
+
+/* --- reflections --- */
+
+.pair {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  grid-template-rows: auto repeat(3, auto);
+  column-gap: 32px;
+}
+
+/* both columns share the grid's rows, so each takeaway lines up with what didn't work next to it */
+.pair > div:not(.divider) {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+}
+
+.pair ul { display: contents; }
+
+.pair h3,
+.kicker {
+  margin: 0 0 24px;
+  font-family: var(--mono);
+  font-size: calc(14px * var(--type));
+  font-weight: 400;
+  line-height: calc(30px * var(--type));
+  color: var(--secondary);
+}
+
+.pair h3::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 10px 2px 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.pair .against h3::before { background: var(--secondary); }
+
+.pair ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pair li {
+  padding: 20px 0;
+  border-top: var(--line);
+  font-size: calc(17px * var(--type));
+  line-height: calc(28px * var(--type));
+}
+
+.pair li:last-child { padding-bottom: 0; }
+
+.pair .divider { grid-row: 1 / -1; }
+
+/* --- end: the repo and the song, then the next project, already showing the top of its page --- */
+
+.outro { margin-top: 120px; }
+
+/* two rows with their label on the left, like the project info */
+.outro .repo,
+.outro .song {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  align-items: baseline;
+  padding: 24px 0;
+  border-block: var(--line);
+}
+
+.outro .kicker {
+  display: block;
+  margin: 0;
+  line-height: 28px;
+}
+
+.outro .repo a,
+.song .track {
+  font-size: calc(20px * var(--type));
+  font-weight: 600;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+}
+
+.outro .repo a { justify-self: start; }
+
+/* what was on repeat: a card like the ones music players give, but it's only a link */
+.outro .song { align-items: center; }
+.outro .repo + .song { border-top: 0; }
+
+.song a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 20px;
+  padding: 16px;
+  border: var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  transition: border-color 240ms;
+}
+
+.song a:hover,
+.song a:focus-visible { border-color: var(--border-lit); }
+
+/* Spotify's rules for covers: whole, nothing on top, corners of 4px */
+.cover {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 4px;
+}
+
+/* a record, for a song without its cover: the label in the accent, grooves around it */
+.record {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--raised) 0 3px, var(--accent) 3.5px 15px, transparent 15.5px),
+    repeating-radial-gradient(circle, #0c0c0c 0 3px, #262626 3.5px 4px);
+}
+
+.song .track,
+.song .artist { display: block; }
+
+.song .artist {
+  margin-top: 4px;
+  font-size: calc(16px * var(--type));
+  line-height: 24px;
+  color: var(--body);
+  overflow-wrap: anywhere;
+}
+
+.listen {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: calc(14px * var(--type));
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Spotify's own logo, in white as its rules ask on a dark ground. Never under 70px wide, and nothing closer than half its height */
+.listen img {
+  display: block;
+  width: 88px;
+  height: auto;
+}
+
+.next {
+  position: relative;
+  display: block;
+  margin-top: 104px;
+}
+
+/* the arrow stands at the end of the title's line, like on the list */
+.next .arrow {
+  position: absolute;
+  top: calc(28px + 20px);
+  right: 0;
+  font-size: calc(48px * var(--type));
+  line-height: calc(0.7 * 80px * var(--type));
+  color: var(--accent);
+  transition: color 200ms, transform 420ms var(--ease-out);
+}
+
+/* as large as the title it turns into on the next page */
+.next-title {
+  --leading: calc(64px * var(--type));
+  display: block;
+  width: fit-content;
+  margin-top: calc(20px + (0.7em - var(--leading)) / 2);
+  margin-bottom: calc((0.7em - var(--leading)) / 2);
+  font-family: var(--display);
+  font-size: calc(80px * var(--type));
+  line-height: var(--leading);
+  color: var(--accent);
+  text-wrap: balance;
+  transition: color 200ms;
+}
+
+.next .thumbnail {
+  height: 300px;
+  margin-top: 48px;
+  aspect-ratio: auto;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  transition: border-color 240ms, transform 520ms var(--ease-out);
+}
+
+.next .thumbnail img {
+  position: static;
+  height: auto;
+}
+
+.next:hover .next-title,
+.next:hover .arrow,
+.next:focus-visible .next-title,
+.next:focus-visible .arrow { color: var(--text); }
+
+.next:hover .thumbnail,
+.next:focus-visible .thumbnail { border-color: var(--border-lit); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .next .thumbnail { transform: translateY(16px); }
+
+  .next:hover .thumbnail,
+  .next:focus-visible .thumbnail { transform: none; }
+
+  .next .arrow { transform: translateX(-12px); }
+
+  .next:hover .arrow,
+  .next:focus-visible .arrow { transform: none; }
+}
+
+/* --- narrow windows: a step's pictures and the label column get narrower with the page --- */
+
+@media (max-width: 1040px) {
+  .steps .shot,
+  .steps .diagram { width: calc(100vw - 80px); }
+}
+
+@media (max-width: 960px) {
+  .study { --label: 180px; }
+}
+
+/* --- phones --- */
+
+@media (max-width: 720px) {
+  .computer-only { display: none !important; }
+  .phone-only { display: block !important; }
+
+  .page { padding: 0 20px; }
+
+  .page .topbar {
+    height: 64px;
+    padding: 24px 20px 0;
+    zoom: 1;
+  }
+
+  .bar-back .page .topbar,
+  .bar-away .page .topbar { top: -4px; }
+
+  .page .topbar::before { inset: 0; }
+
+  .study {
+    --label: 0px;
+    --type: 1;
+    padding: 132px 0 0;
+  }
+
+  .study h1,
+  .next-title {
+    --leading: 0.867em;
+    font-size: min(60px, 16.9vw);
+  }
+
+  .tags { margin-top: 28px; }
+
+  .lede {
+    margin-top: 24px;
+    font-size: 19px;
+    line-height: 29px;
+  }
+
+  .lead-links {
+    margin-top: 24px;
+    font-size: 17px;
+  }
+
+  .shot { margin-top: 32px; }
+  .shot figcaption { margin-top: 12px; }
+
+  /* from edge to edge, for the longest lines. Under 16px, iPhones zoom in on what you type in */
+  .terminal {
+    aspect-ratio: auto;
+    height: 440px;
+    margin: 0 -20px;
+    padding: 16px 14px;
+    border-inline: 0;
+    border-radius: 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .runs { scroll-margin: 16px; }
+
+  .info { margin-top: 56px; }
+
+  /* label over value: on a phone the label column would leave the values too little room */
+  .info div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 14px 0 16px;
+  }
+
+  .study section {
+    display: block;
+    margin-top: 72px;
+  }
+
+  .study h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .study section > p,
+  .steps li {
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  .study section > .shot { margin-top: 32px; }
+
+  .steps li,
+  .steps li:first-child {
+    padding: 20px 0 20px 40px;
+    border-top: var(--line);
+  }
+
+  .steps li:last-child {
+    padding-bottom: 20px;
+    border-bottom: var(--line);
+  }
+
+  .steps li::before { left: 0; }
+
+  .steps .shot,
+  .steps .diagram {
+    width: calc(100% + 40px);
+    margin: 24px 0 28px -40px;
+  }
+
+  .steps .shot:last-child,
+  .steps .diagram:last-child { margin-bottom: 4px; }
+
+  /* the diagram keeps a size you can read and scrolls sideways inside its frame */
+  .diagram .sheet { padding: 16px; overflow-x: auto; }
+  .diagram img { width: 940px; max-width: none; }
+
+  /* Reflections in one column: what worked, then what didn't */
+  .pair,
+  .pair > div:not(.divider),
+  .pair ul { display: block; }
+  .pair .divider { display: none; }
+  .pair h3 { margin-bottom: 12px; }
+  .pair .against { margin-top: 44px; }
+  .pair li { padding: 18px 0; }
+
+  .pair li:last-child {
+    padding-bottom: 18px;
+    border-bottom: var(--line);
+  }
+
+  .outro { margin-top: 88px; }
+
+  .outro .repo,
+  .outro .song {
+    display: block;
+    padding: 18px 0 22px;
+  }
+
+  .outro .repo a,
+  .song .track { font-size: 18px; }
+
+  .song a {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+    margin-top: 12px;
+  }
+
+  .cover {
+    width: 72px;
+    height: 72px;
+  }
+
+  .listen {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .next { margin-top: 72px; }
+
+  /* up on the small line: beside a long title there's no room for it */
+  .next .arrow {
+    top: 0;
+    font-size: 26px;
+    line-height: 28px;
+  }
+
+  .next .thumbnail {
+    height: auto;
+    max-height: 240px;
+    margin-top: 32px;
+  }
+}

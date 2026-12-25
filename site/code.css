@@ -1,0 +1,1106 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  /* ascent sits at the cap height so every text box trims to cap and baseline, the same in every browser */
+  ascent-override: 74.5%;
+  descent-override: 0%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("fonts/plus-jakarta-sans-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+  font-display: block;
+  ascent-override: 74.5%;
+  descent-override: 0%;
+  line-gap-override: 0%;
+}
+
+/* the captions of the project pages */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("fonts/plus-jakarta-sans-italic-regular.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  ascent-override: 74.5%;
+  descent-override: 0%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Cakra";
+  src: url("fonts/cakra/cakra.woff2") format("woff2");
+  font-display: block;
+  ascent-override: 70%;
+  descent-override: 0%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("fonts/source-code-pro.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* the two ipa marks under the name, ˈ and ː, live in the font's extended set. They're the only ones used, so they travel in here */
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("data:font/woff2;base64,d09GMgABAAAAAAMsABAAAAAABjgAAALSAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGUYbHhw0BmA/U1RBVC4ARBEICoEcgRQLCgABNgIkAwoEIAWEXAcgDAcbDAXIBB7oPevNZLYLKEctfVTbE9Kuc7B++Qd+Gsj/fz/5nw/0wXOim8r7kXeRQRWUAhMbVtHDRRJvAW/DQQeubIEAvH5OQaFKWnXoQcyQ8SMqiXGPMCqIqRw0qpoYbBjNAokfXusvC8uOLBtqmCPMqupesw9xxCF2j3qhFgcsaxdxJpFE0sFtJYjKyPrTSjrFMjxALpBOtrfPeaI/SaLWM9JX89aUJqXSkT8kGRrBzYUlRZ05iC4vajf/fwBVWxwfiFhLGfFcrqJ2HQ2BuAkIc/rjkGPdpaNEFMYkGkakWKaaewmhgOIIhO0m5jFFc9nAa7ymy5Py4mUrZZP16F/2v6R1crBIICyLwJuUJBdjoqYja4U8Ch4n+x+hbJpNU0r5evirwf52u0+PHg57T1+Hw6dnz56ar8O3Z2+7bw93b19n3qq7q8xM0WZmskulukZ1nvps6otNO1XzfoVj3hSOGbhoyrPznO673qfvepe979qjfdcSuCgizxWRB8DTxNg2rP58be+AwJxvXpr2Eqo87LY5NT/5NH76UCv/f5YWrWoj2G5WeqayvEul08q38rXoG5WDrJBO9h87zS91PSV+0pBqbKtAO1jUmxHCepQ3JRaJ/jXCRIIoQEYSIJIQJgr4jIyiKUcZD5xUMjYaUkQHkIafR0Rpl8GBQRluShkV949iGCPJoplmmFwxqMalDVczikrKGNLDj8SgKSYjcNMdk9EojlaKMRmqG13wGpMmdMPAzWgqGcQI7FAbwUjKDoXTaUFTmpNEGtmUarFRDCHHGF2eQ9hcxSAqMFxLFwbjMIgkMm3k5C5dd+i6NX3khPtVSAlFdCb7Bsa0ZjgtbLxE8URUMnptKCaD51z1hZY1GBummjJoHpoKcbmKZjSgMTpjKXs+8q2I4kdGMIaNoZqj1dOp1+nEIKp4TtejLiuhR/NnKFjnSXrTR4PGncKavUMtBgA=") format("woff2");
+  font-weight: 200 900;
+  font-display: block;
+  unicode-range: U+02C8, U+02D0;
+}
+
+:root {
+  --background: #121212;
+  --text: #ededed;
+  --body: #bdbdbd;
+  --secondary: #8a8a8a;
+  --border: #2a2a2a;
+  --border-lit: #474747;
+  --accent: #f5333f;
+  /* what sits on the accent: the site's dark, or its light if the accent ever becomes a dark colour */
+  --on-accent: oklch(from var(--accent) clamp(0.182, (0.56 - l) * 100000, 0.946) 0 0);
+  /* a terminal and its pictures, and a card that lies on the page: both a touch lighter than the background */
+  --terminal: #141414;
+  --raised: #1a1a1a;
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --display: "Cakra", "Plus Jakarta Sans", sans-serif;
+  --mono: "Source Code Pro", monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --halo: 1px 0 var(--background), -1px 0 var(--background), 0 1px var(--background), 0 -1px var(--background),
+    1px 1px var(--background), -1px -1px var(--background), 1px -1px var(--background), -1px 1px var(--background);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--background);
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--text);
+}
+
+p,
+h1,
+h2,
+ol { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--secondary);
+  outline-offset: 6px;
+}
+
+::selection {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.trim {
+  --cap: 0.745;
+  line-height: var(--leading);
+  margin-block: calc((var(--cap) * 1em - var(--leading)) / 2);
+}
+
+/* the page text only holds a title's real name; while Cakra is there, its special letters are drawn on top of it.
+   the real name stays underneath, see-through, so finding, selecting and copying it all work */
+.cakra .drawn {
+  position: relative;
+  isolation: isolate;
+}
+
+.cakra .drawn::before {
+  content: attr(data-drawn);
+  content: attr(data-drawn) / "";
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cakra .drawn > span {
+  position: absolute;
+  /* a little wider than the drawn title, or a longer real name breaks onto a second line and lies over the text below */
+  inset: 0 -5% 0 0;
+  color: transparent;
+}
+
+.cakra .drawn > span::selection {
+  color: transparent;
+  /* the accent, darker, so white titles and accent ones both stay readable on it */
+  background: color-mix(in srgb, var(--accent) 40%, var(--background));
+}
+
+/* --- page --- */
+
+.stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.wall,
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* wall.js brings it up once it has something to show */
+.wall { opacity: 0; }
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 100%;
+  margin-left: -720px;
+}
+
+/* zoomed in, the page is bigger than the window, so it scrolls */
+.zoomed { overflow: auto; }
+.zoomed body { overflow: visible; }
+.zoomed .stage { position: absolute; }
+
+/* --- top bar --- */
+
+.topbar {
+  position: absolute;
+  z-index: 1;
+  top: 20px;
+  left: 40px;
+  right: 40px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.name {
+  --leading: 22.4px;
+  font-family: var(--display);
+  font-size: 32px;
+  white-space: nowrap;
+}
+
+.name.trim { --cap: 0.7; }
+
+.who {
+  position: relative;
+  display: flex;
+}
+
+.ipa {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--secondary);
+  white-space: nowrap;
+  text-shadow: var(--halo);
+}
+
+.nav {
+  flex: 1 0 0;
+  min-width: 1px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+}
+
+/* GitHub and email are two solid icons of one kind, a little closer to each other than to "All my projects", as a pair */
+.nav .all-projects { margin-right: 8px; }
+
+.nav .icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* a touch bigger: it's shorter than the round GitHub mark */
+.nav .envelope {
+  width: 20px;
+  height: 20px;
+}
+
+.reactive {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  white-space: nowrap;
+  text-shadow: var(--halo);
+  outline: none;
+  cursor: pointer;
+}
+
+.reactive::after {
+  content: "";
+  position: absolute;
+  inset: -10px -12px;
+}
+
+.reactive .label { --leading: 11.92px; }
+
+/* the icons' names: read out, and spelled by the ring, but never seen */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* the short label is for phones, where "All my projects" doesn't fit beside the name. There it also closes the list */
+.label .short,
+.label .shut { display: none; }
+
+.count,
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--border);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 12px;
+  text-shadow: none;
+}
+
+.count {
+  position: relative;
+  width: 22px;
+  transition: background-color 200ms;
+}
+
+.chip { padding: 0 6px; }
+
+.count .trim,
+.chip .trim { --leading: 8.94px; }
+
+/* while the list is open, the count turns into a cross that closes it, on the accent */
+.count .trim { transition: opacity 200ms, transform 320ms var(--ease-out); }
+
+.count::before,
+.count::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 1.5px;
+  background: var(--on-accent);
+  opacity: 0;
+  transform: rotate(var(--lean)) scaleX(0.2);
+  transition: opacity 200ms, transform 320ms var(--ease-out);
+}
+
+.count::before { --lean: 45deg; }
+.count::after { --lean: -45deg; }
+
+[aria-expanded="true"] .count { background: var(--accent); }
+
+[aria-expanded="true"] .count .trim {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+[aria-expanded="true"] .count::before,
+[aria-expanded="true"] .count::after {
+  opacity: 1;
+  transform: rotate(var(--lean));
+}
+
+/* --- home --- */
+
+/* on a computer the frame is 1440 × 900: the intro in the middle of the space the top bar and the cards leave.
+   On shorter windows (down to 740, what most laptops leave) the intro gets a little smaller and the gaps give way */
+.home {
+  --short: max(0px, 900px - var(--stage-height, 900px));
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 96px 40px 40px;
+}
+
+.intro { margin-block: auto; }
+
+/* larger than every card title, so it reads first */
+.intro h1,
+.now {
+  font-size: calc(44px - 0.025 * var(--short));
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.intro h1 { margin-top: calc((0.745em - 1.15em) / 2); }
+
+.now { color: var(--secondary); }
+
+.doing {
+  display: inline-block;
+  font-style: italic;
+}
+
+/* a row of links under the intro: the ways to get in touch without JavaScript, and the ways on from the 404 page */
+.intro .reach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 32px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+/* the accent with a thin line under it is what you can click */
+.intro .reach a,
+.lead-links a,
+.outro .repo a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, var(--background));
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 200ms;
+}
+
+.intro .reach a { text-shadow: var(--halo); }
+
+.intro .reach a:hover,
+.intro .reach a:focus-visible,
+.lead-links a:hover,
+.lead-links a:focus-visible,
+.outro .repo a:hover,
+.outro .repo a:focus-visible { text-decoration-color: var(--accent); }
+
+/* three cards of the same size, side by side, with a line between them */
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 1px minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: start;
+}
+
+.card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transition: filter 320ms;
+}
+
+.divider {
+  flex: none;
+  width: 1px;
+  background: var(--border);
+}
+
+.cards > .divider { align-self: stretch; }
+
+/* without JavaScript there are no cards, and the plain list of projects takes their place */
+.cards:empty { height: 272px; }
+
+.title {
+  --leading: 36px;
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.title.trim { --cap: 0.7; }
+
+/* a title is only as wide as its words, so it can grow into the next page's title without stretching */
+.title.drawn { width: fit-content; }
+
+.card .head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card .title {
+  --leading: 24px;
+  /* the longest name, "osmi workplace clusters", just fits beside its arrow */
+  font-size: 31px;
+  white-space: nowrap;
+}
+
+.arrow {
+  --leading: 11.92px;
+  flex: none;
+  font-size: 16px;
+}
+
+.card .arrow { font-size: 20px; --leading: 14.9px; }
+
+.thumbnail {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1920 / 1184;
+  overflow: hidden;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 240ms;
+}
+
+.thumbnail img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-out);
+}
+
+/* every picture shows whole, in a frame of the same shape */
+.card .thumbnail img,
+.preview .thumbnail img { object-fit: contain; }
+
+.card-text {
+  max-width: 400px;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--secondary);
+  text-wrap: pretty;
+  transition: color 240ms;
+}
+
+/* the card you're on comes forward: its arrow slides in, its picture leans closer, and the others step back */
+@media (hover: hover) {
+  .card .arrow {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 240ms, transform 420ms var(--ease-out);
+  }
+
+  .cards:has(.card:hover) .card:not(:hover) { filter: brightness(0.45); }
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  opacity: 1;
+  transform: none;
+}
+
+.card:hover .thumbnail,
+.card:focus-visible .thumbnail,
+.peek:hover .thumbnail { border-color: var(--border-lit); }
+
+.card:hover .thumbnail img,
+.peek:hover .thumbnail img { transform: scale(1.025); }
+
+.card:hover .card-text,
+.card:focus-visible .card-text { color: var(--body); }
+
+/* a phone has to scroll back up for the top bar, so the way on is here too */
+.onward { display: none; }
+
+/* --- all my projects --- */
+
+.list {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  column-gap: 32px;
+  align-items: end;
+  outline: none;
+}
+
+/* on short windows the preview narrows as one block, so its picture gives up height and it all still fits under the top bar */
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(100%, calc((var(--stage-height, 900px) - 320px) * 1.62));
+}
+
+.peek {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* always as tall as the longest text, three lines, and a hair more: scaled lines can round to a sliver over 66px,
+   and that's enough to move every row while you go over them */
+.preview .text {
+  max-width: 560px;
+  min-height: 66.2px;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--secondary);
+  text-wrap: pretty;
+}
+
+.thumbnail img.entering {
+  opacity: 0;
+  transition: opacity 100ms ease-out;
+}
+
+.thumbnail img.entering.shown { opacity: 1; }
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+/* the languages of a project, and the topics on its page: plain pills in the accent */
+.pills {
+  --pill: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pills li {
+  padding: 0 calc(var(--pill) * 0.46);
+  border-radius: var(--pill);
+  background: var(--accent);
+  font-family: var(--display);
+  font-size: calc(var(--pill) * 0.56);
+  line-height: var(--pill);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--on-accent);
+  cursor: default;
+}
+
+/* the same kind of link as the top bar's, so the code wall answers them the same way */
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+.links .reactive { gap: 5px; }
+.links [hidden] { display: none; }
+
+/* both stretch to the preview's height without adding to it, so all three columns share their top and bottom */
+.list .divider,
+.rows {
+  align-self: stretch;
+  height: 0;
+  min-height: 100%;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.rows li {
+  flex: 1 0 auto;
+  display: flex;
+  border-top: 1px solid var(--border);
+}
+
+.rows li:last-child { border-bottom: 1px solid var(--border); }
+
+.row {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 12px 16px;
+  padding: 22px 0;
+  color: var(--secondary);
+  cursor: default;
+  transition: color 100ms;
+}
+
+a.row { cursor: pointer; }
+.row.active { color: var(--text); }
+
+.row:focus-visible {
+  outline-offset: -1px;
+  outline-color: var(--border-lit);
+}
+
+.row .head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.row .title {
+  position: relative;
+  left: 0;
+  white-space: nowrap;
+  transition: left 420ms var(--ease-out);
+}
+
+.row .arrow {
+  position: relative;
+  right: 0;
+  margin-left: auto;
+  transition: color 200ms, right 420ms var(--ease-out);
+}
+
+/* the preview shows the project on a computer; on a narrow screen its row does */
+.row-text,
+.row-picture { display: none; }
+
+/* --- screens --- */
+
+.home,
+.list.shown {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity 520ms var(--ease-out) 140ms, transform 520ms var(--ease-out) 140ms, visibility 0s;
+}
+
+.list,
+.home.away {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 280ms ease-in, transform 280ms ease-in, visibility 0s 280ms;
+}
+
+.list { transform: translateY(10px); }
+.home.away { transform: translateY(-10px); }
+
+/* the rows follow each other in */
+@media (prefers-reduced-motion: no-preference) {
+  .list.shown .rows li { animation: arrive 620ms var(--ease-out) calc(60ms + var(--turn, 0) * 45ms) backwards; }
+}
+
+/* the first time you open the site, the page comes up with the wall's first light */
+.first .intro > *,
+.first .cards > * { animation: arrive 900ms var(--ease-out) calc(var(--turn, 0) * 70ms) backwards; }
+
+.first .intro > :nth-child(2) { --turn: 1; }
+.first .cards > :nth-child(1) { --turn: 3; }
+.first .cards > :nth-child(2) { --turn: 4; }
+.first .cards > :nth-child(3) { --turn: 5; }
+.first .cards > :nth-child(4) { --turn: 6; }
+.first .cards > :nth-child(5) { --turn: 7; }
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* without JavaScript: the intro and the ways to get in touch are already there, and the projects are a plain list of links */
+.fallback {
+  position: fixed;
+  left: 40px;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.fallback a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list,
+  .home.away { transform: none; }
+
+  .thumbnail img,
+  .card .arrow,
+  .row .title,
+  .row .arrow,
+  .count .trim,
+  .count::before,
+  .count::after { transition: none; }
+
+  .card:hover .thumbnail img,
+  .peek:hover .thumbnail img { transform: none; }
+
+  .first .intro > *,
+  .first .cards > * { animation: none; }
+}
+
+@media (min-width: 1024px) {
+  /* the row you're on steps forward, and so does its arrow. They move with left and right and not with a transform:
+     browsers line transformed letters up with the screen's pixels differently while they move and once they stop,
+     so the words would jump a little at the end, most of all in Firefox */
+  .row.active .title { left: 16px; }
+
+  .row.active .arrow {
+    color: var(--accent);
+    right: 8px;
+  }
+}
+
+/* --- narrow windows: a normal page that scrolls ---
+   below 1024px the fitted screen would make the text too small, so the page runs as tall as it needs,
+   and the wall stands still behind it. A computer zoomed in a lot lands here too */
+
+@media (max-width: 1023px) {
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+  }
+
+  body { overflow-x: hidden; }
+
+  .wall,
+  .overlay { position: fixed; }
+
+  .stage {
+    position: relative;
+    width: auto;
+    height: auto;
+  }
+
+  .frame {
+    position: relative;
+    left: auto;
+    width: auto;
+    height: auto;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 40px 72px;
+  }
+
+  .topbar {
+    position: relative;
+    left: 0;
+    right: 0;
+  }
+
+  .home,
+  .list {
+    position: relative;
+    inset: auto;
+  }
+
+  .home {
+    display: block;
+    padding: 0;
+  }
+
+  .intro { margin: 96px 0 0; }
+
+  .intro h1,
+  .now {
+    font-size: 40px;
+    line-height: 48px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .intro h1 { margin-top: 0; }
+
+  /* room for the changing line at its longest, so the cards don't jump when it changes */
+  .now { min-height: 96px; }
+
+  /* one card under the other: its picture on the left, its title and words beside it */
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 48px;
+  }
+
+  .cards > .divider {
+    width: auto;
+    height: 1px;
+  }
+
+  .cards:empty { display: none; }
+
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 24px 32px;
+  }
+
+  .card .thumbnail {
+    grid-row: 1 / -1;
+    grid-column: 1;
+  }
+
+  .card .head {
+    align-self: start;
+    justify-content: space-between;
+  }
+
+  .card-text {
+    font-size: 17px;
+    line-height: 26px;
+  }
+
+  /* titles that wrap need room between their lines */
+  .row .title,
+  .card .title {
+    --leading: 36px;
+    font-size: 32px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .onward {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 72px;
+    padding: 28px 0;
+    border-block: 1px solid var(--border);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+  }
+
+  .onward .arrow { font-size: 20px; }
+
+  /* only one screen shows at a time, and the hidden one takes no room */
+  .home.away,
+  .list:not(.shown) { display: none; }
+
+  .list {
+    display: block;
+    margin-top: 72px;
+  }
+
+  .preview,
+  .list > .divider { display: none; }
+
+  .rows {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  /* a row holds its project's title, then its picture with the card's words beside it */
+  .row {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px 28px;
+    padding: 32px 0;
+    color: var(--text);
+  }
+
+  .row .head { grid-column: 1 / -1; }
+
+  .row-picture {
+    display: block;
+    align-self: start;
+  }
+
+  .row-text {
+    display: block;
+    max-width: 480px;
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--secondary);
+    text-wrap: pretty;
+  }
+
+  .fallback {
+    position: static;
+    padding: 72px 40px;
+  }
+}
+
+/* --- phones: one column, with the name on the left and the links on the right, on every page --- */
+
+@media (max-width: 720px) {
+  .frame { padding: 0 20px 56px; }
+
+  .topbar {
+    top: 0;
+    height: auto;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: min(16px, 4vw);
+    padding-top: 24px;
+  }
+
+  .who {
+    flex: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .topbar .name {
+    --leading: 0.7em;
+    font-size: min(24px, 6.16vw);
+  }
+
+  .ipa {
+    position: static;
+    font-size: 11px;
+  }
+
+  .nav {
+    flex: none;
+    gap: min(20px, 4.4vw);
+    padding-top: 2px;
+  }
+
+  .nav .all-projects { margin-right: 0; }
+  .nav .icon { width: 17px; height: 17px; }
+  .nav .envelope { width: 19px; height: 19px; }
+
+  .reactive { font-size: min(15px, 4.4vw); }
+  .reactive::after { inset: -16px -10px; }
+  .count { display: none; }
+
+  .label .long { display: none; }
+  .label .short { display: inline; }
+
+  [aria-expanded="true"] .short { display: none; }
+  [aria-expanded="true"] .shut { display: inline; }
+
+  .intro { margin-top: 64px; }
+
+  .intro h1,
+  .now {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  /* three lines on a phone */
+  .now { min-height: 114px; }
+
+  .intro .reach {
+    gap: 14px 24px;
+    margin-top: 24px;
+    font-size: min(17px, 4.6vw);
+  }
+
+  /* one column: each card is its title, its picture across the whole width, then its words */
+  .cards { gap: 56px; }
+
+  .cards > .divider { display: none; }
+
+  .card {
+    display: flex;
+    gap: 20px;
+  }
+
+  .card .head { align-self: stretch; }
+
+  .card .title {
+    --leading: 34px;
+    font-size: 30px;
+  }
+
+  .onward {
+    margin-top: 56px;
+    padding: 24px 0;
+    font-size: 22px;
+  }
+
+  .list { margin-top: 48px; }
+
+  .row {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 18px 16px;
+    padding: 24px 0;
+  }
+
+  .row .title {
+    --leading: 32px;
+    font-size: 28px;
+  }
+
+  .row-text {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .fallback { padding: 56px 20px; }
+}
+
+/* Windows' high-contrast colours replace the site's own. The wall would only get in the way of the words */
+@media (forced-colors: active) {
+  .wall,
+  .overlay { display: none; }
+
+  .count,
+  .cakra .drawn > span { forced-color-adjust: none; }
+}
+
+/* --- from one page to the next ---
+   the picture and the title you click travel into the next page while the rest fades. site.js says which ones they are */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+::view-transition-group(*) {
+  animation-duration: 560ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(root) { animation: leave 180ms ease-in both; }
+::view-transition-new(root) { animation: enter 480ms ease-out 80ms both; }
+
+/* both pictures start from the same corner at the same size, and the frame opens over them */
+::view-transition-image-pair(picture) {
+  overflow: clip;
+  border-radius: 4px;
+}
+
+@keyframes leave { to { opacity: 0; } }
+@keyframes enter { from { opacity: 0; } }

@@ -1,0 +1,5 @@
+# files Windows, macOS and Python leave behind
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" class="background-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fashion-mnist | Tullio Bordone</title>
+<meta name="description" content="Two computer vision models that sort photos of clothes into categories, compared for online shops.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- what apps show when someone shares the link. set-address.py writes the site's address in here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tullio Bordone">
+<meta property="og:title" content="fashion-mnist | Tullio Bordone">
+<meta property="og:description" content="Two computer vision models that sort photos of clothes into categories, compared for online shops.">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="fashion-mnist, with small photos of shirts and what the network predicted for them">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../code.css">
+<link rel="stylesheet" href="../project.css">
+<!-- what the first screen needs, the heaviest last -->
+<link rel="preload" href="../fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/cakra/cakra.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the first paint waits until the page is whole, so the picture and the title can travel here from the page before -->
+<link rel="expect" href="#ready" blocking="render">
+<!-- the page's own background: the homepage's wall, and the cloth this page makes of it -->
+<script src="../wall.js" defer></script>
+<script src="background.js" defer></script>
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <canvas class="wall"></canvas>
+    <canvas class="overlay"></canvas>
+  </div>
+  <div class="page">
+    <header class="topbar"><a class="name trim" href="../">Tullio Bordone</a></header>
+    <script src="../projects.js"></script>
+    <script src="../site.js"></script>
+
+    <main class="study">
+      <h1 class="trim drawn" data-drawn="fashioN-mNist"><span>fashion-mnist</span></h1>
+      <!-- project.js fills these in from "tags" in projects.js -->
+      <ul class="pills tags" aria-label="Topics"></ul>
+      <p class="lede">Two image classifiers compared on small photos of clothes, to evaluate which one a shop should use to sort its&nbsp;products.</p>
+
+      <nav class="lead-links" aria-label="Project links">
+        <a href="https://github.com/tullio-official/fashion-mnist" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+      </nav>
+
+      <figure class="shot lead">
+        <picture>
+          <source media="(max-width: 720px)" srcset="misclassified-shirts-phone.webp" width="1080" height="564">
+          <img src="misclassified-shirts.webp" width="1920" height="900" alt="10 small greyscale photos of shirts and what the network predicted for them: Coat for 4, Pullover for 3, T-shirt/top for 2 and Dress for 1" fetchpriority="high">
+        </picture>
+        <figcaption>10 of the 309 test shirts the neural network got wrong, and what it predicted for them</figcaption>
+      </figure>
+
+      <dl class="info">
+        <div>
+          <dt>Context</dt>
+          <dd>University course about computer vision</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>Solo project</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>October 2026</dd>
+        </div>
+        <div>
+          <dt>Built with</dt>
+          <dd>
+            <p>Python</p>
+            <p class="tools">NumPy, pandas, scikit-learn, TensorFlow and Keras, Matplotlib, Jupyter, Git and GitHub</p>
+          </dd>
+        </div>
+      </dl>
+
+      <section>
+        <h2>The brief</h2>
+        <p>Fashion-MNIST is a set of 70,000 small greyscale photos of Zalando products, divided into 10 categories like T-shirt, sneaker and bag. The project brief asked for two classifiers, a convolutional neural network and the best random forest from the dataset’s original paper, then a comparison: which categories each one gets wrong and which one a shop should use. In addition to what the brief asked, I trained both models with three different random seeds, so the result doesn’t hang on one lucky run.</p>
+      </section>
+
+      <section>
+        <h2>Result</h2>
+        <p>A shop should use the neural network. In 10,000 photos, it makes about 340 fewer mistakes than the random forest, so there is less to correct by hand. The random forest is faster, both to train and to use, but the network still sorts 10,000 photos in under half a second. Before using it for real, a shop should train it again on its own colour photos. The extra detail should also help with shirts, the category both models get wrong the most.</p>
+      </section>
+
+      <section>
+        <h2>Process</h2>
+        <ol class="steps">
+          <li>Split the images three ways: 54,000 to train on, 6,000 to check progress during training, and 10,000 kept aside until the very end.</li>
+          <li>Wrote the code in Python, in a Jupyter notebook: the neural network with TensorFlow and Keras, the random forest with scikit-learn, both trained on exactly the same images.</li>
+          <li>Adjusted when the network stops training, after the first two runs ended too early.</li>
+          <li>Tested both models on the 10,000 images they never saw, class by class, then trained them twice more to check that the results were consistent.</li>
+          <li>Looked at the shirts the network got wrong to understand why both models struggle with them, and wrote a report with a final recommendation.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Reflections</h2>
+        <div class="pair">
+          <div class="for">
+            <h3>Key takeaways</h3>
+            <ul>
+              <li>The neural network won every run, with about 91% of the test images right against 88% for the random forest, as well as a model file about 260 times smaller.</li>
+              <li>A stopping rule needs some slack, because with too little, small ups and downs ended training before the network was done.</li>
+            </ul>
+          </div>
+          <div class="divider"></div>
+          <div class="against">
+            <h3>What didn’t work</h3>
+            <ul>
+              <li>Shirts stayed the weak spot, since at 28&nbsp;×&nbsp;28 pixels collars and buttons almost disappear, and the network still misses about 31% of the shirts.</li>
+              <li>Apart from when to stop training, I didn’t tune either model or try adding shifted or flipped copies of the images.</li>
+              <li>The photos are tiny and greyscale, so a real shop would have to retrain it on its own full-size colour photos.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <!-- project.js puts the repo's link, once the repo is public, and the song above this, and the next project in here. Without JavaScript this leads back to the list -->
+        <a class="next" href="../#projects">
+          <span class="kicker">Next project</span>
+          <span class="next-title">All my projects</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../project.js"></script>
+  <span id="ready" hidden></span>
+</body>
+</html>

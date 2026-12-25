@@ -1,0 +1,23 @@
+# how long browsers keep the files that rarely change. Cloudflare and Netlify read this file; other hosts ignore it.
+# a new version of a font or a picture under the same name can take this long to reach someone who has been here before
+
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
+/*.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*.mp4
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Python for the live totemik. A new version goes in a folder with its own number, so old and new files never mix
+/totemik/try/pyodide-314.0.8/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000

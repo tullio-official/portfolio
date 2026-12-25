@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" class="background-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>totemik | Tullio Bordone</title>
+<meta name="description" content="A CLI habit tracker. Each habit category has an animal totem that gains levels as its habits get done.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- what apps show when someone shares the link. set-address.py writes the site's address in here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tullio Bordone">
+<meta property="og:title" content="totemik | Tullio Bordone">
+<meta property="og:description" content="A CLI habit tracker. Each habit category has an animal totem that gains levels as its habits get done.">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="totemik, with its five totems in the terminal, their levels and progress bars">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../code.css">
+<link rel="stylesheet" href="../project.css">
+<!-- what the first screen needs, the heaviest last -->
+<link rel="preload" href="../fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/cakra/cakra.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the first paint waits until the page is whole, so the picture and the title can travel here from the page before -->
+<link rel="expect" href="#ready" blocking="render">
+<!-- the homepage's code wall. For words of its own, a page brings a background.js like spam detection's, in place of the script at the end -->
+<script src="../wall.js" defer></script>
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <canvas class="wall"></canvas>
+    <canvas class="overlay"></canvas>
+  </div>
+  <div class="page">
+    <header class="topbar"><a class="name trim" href="../">Tullio Bordone</a></header>
+    <script src="../projects.js"></script>
+    <script src="../site.js"></script>
+
+    <main class="study">
+      <h1 class="trim drawn" data-drawn="TOTeMik"><span>totemik</span></h1>
+      <!-- project.js fills these in from "tags" in projects.js -->
+      <ul class="pills tags" aria-label="Topics"></ul>
+      <p class="lede">A CLI habit tracker with streaks, analytics and a level&nbsp;system.</p>
+
+      <nav class="lead-links" aria-label="Project links">
+        <button class="try" type="button">Try it ↓</button>
+        <a href="https://github.com/tullio-official/totemik" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+      </nav>
+
+      <!-- try/terminal.js puts a terminal running totemik in place of this picture -->
+      <figure class="shot lead runs">
+        <picture>
+          <source media="(max-width: 720px)" srcset="totems-phone.webp" width="1080" height="352">
+          <img src="totems.webp" width="1920" height="1280" alt="totemik’s menu in the terminal, then its five totems with their levels and progress bars: Bear at level 6, Owl at level 5, Beaver and Fox at level 3, Wolf at level 2" fetchpriority="high">
+        </picture>
+        <figcaption>The five totems, each with its level and its progress to the next one</figcaption>
+      </figure>
+
+      <dl class="info">
+        <div>
+          <dt>Context</dt>
+          <dd>University course about object-oriented programming in Python</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>Solo project</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>June to July 2026</dd>
+        </div>
+        <div>
+          <dt>Built with</dt>
+          <dd>
+            <p>Python</p>
+            <p class="tools">SQLite, pytest, Lucidchart, Git and GitHub</p>
+          </dd>
+        </div>
+      </dl>
+
+      <section>
+        <h2>The brief</h2>
+        <p>A habit tracker that runs in the terminal. The project brief asked for daily and weekly habits, streaks, data that doesn’t reset between sessions, and analytics written in a functional style. In addition to what the brief asked, I added totems: every habit belongs to one of five categories (Body, Mind, Kin, Craft, Self), and each category has an animal totem (Bear, Owl, Wolf, Beaver, Fox) that gains levels when its habits are completed and loses points when they go undone for too long.</p>
+      </section>
+
+      <section>
+        <h2>Result</h2>
+        <p>A working app that starts with one command and needs nothing installed besides Python. It comes with 10 example habits and four weeks of history, the data stays when the app is closed and opened again, and all 33 automated tests pass. Completing a habit adds points to its animal totem straight away.</p>
+      </section>
+
+      <section>
+        <h2>Process</h2>
+        <ol class="steps">
+          <li>
+            Planned the app: three classes (Habit, Category, HabitTracker), the database tables, and a UML class diagram drawn in Lucidchart.
+            <figure class="diagram">
+              <!-- on phones the sheet scrolls sideways, so the diagram's text stays big enough to read -->
+              <div class="sheet">
+                <img src="class-diagram.svg" width="1886" height="722" alt="UML class diagram of totemik: HabitTracker holds five Category objects and any number of Habit objects, and the analytics module reads both" loading="lazy">
+              </div>
+              <figcaption>The class diagram, with the three classes and what each one does</figcaption>
+            </figure>
+          </li>
+          <li>Designed the totem system: how many points a habit gives, how fast levels get harder and how fast a totem decays, then rebalanced it when high levels turned out too punishing.</li>
+          <li>Wrote the code in Python: the classes, a SQLite database so nothing resets between sessions, the numbered menu, and the analytics with map, filter and reduce.</li>
+          <li>Added 10 habits with four weeks of example data, so the first run already has something to show.</li>
+          <li>Tested it with pytest, using the example data to check the streaks.</li>
+          <li>Wrote a short report on the design, what went well and what didn’t.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Reflections</h2>
+        <div class="pair">
+          <div class="for">
+            <h3>Key takeaways</h3>
+            <ul>
+              <li>Streaks are trickier than they look: two check-offs on the same day have to count once.</li>
+              <li>map, filter and reduce keep reports short, but sometimes a plain loop is easier to read.</li>
+              <li>Game mechanics need fine-tuning: the totem numbers only felt fair after a rebalance.</li>
+            </ul>
+          </div>
+          <div class="divider"></div>
+          <div class="against">
+            <h3>What didn’t work</h3>
+            <ul>
+              <li>The 30-day completion rate counts every check-off, so a daily habit done twice in one day can get a completion rate over 100%.</li>
+              <li>Habits are picked by typing their exact name, so a typo just gives “No habit by that name.”</li>
+              <li>It’s terminal-only, and the totems would deserve a small visual interface.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <!-- project.js puts the repo's link, once the repo is public, and the song above this, and the next project in here. Without JavaScript this leads back to the list -->
+        <a class="next" href="../#projects">
+          <span class="kicker">Next project</span>
+          <span class="next-title">All my projects</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../project.js"></script>
+  <script src="try/terminal.js"></script>
+  <script>addEventListener("DOMContentLoaded", () => startWall(true));</script>
+  <span id="ready" hidden></span>
+</body>
+</html>

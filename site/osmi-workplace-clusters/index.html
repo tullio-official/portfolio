@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" class="background-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>osmi workplace clusters | Tullio Bordone</title>
+<meta name="description" content="A study for HR teams. It clusters 1,146 tech employees into groups by their answers to a mental health survey.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- what apps show when someone shares the link. set-address.py writes the site's address in here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tullio Bordone">
+<meta property="og:title" content="osmi workplace clusters | Tullio Bordone">
+<meta property="og:description" content="A study for HR teams. It clusters 1,146 tech employees into groups by their answers to a mental health survey.">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="osmi workplace clusters, with a dot chart of tech employees in coloured groups that touch">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../code.css">
+<link rel="stylesheet" href="../project.css">
+<!-- what the first screen needs, the heaviest last -->
+<link rel="preload" href="../fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/cakra/cakra.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the first paint waits until the page is whole, so the picture and the title can travel here from the page before -->
+<link rel="expect" href="#ready" blocking="render">
+<!-- the homepage's code wall. For words of its own, a page brings a background.js like spam detection's, in place of the script at the end -->
+<script src="../wall.js" defer></script>
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <canvas class="wall"></canvas>
+    <canvas class="overlay"></canvas>
+  </div>
+  <div class="page">
+    <header class="topbar"><a class="name trim" href="../">Tullio Bordone</a></header>
+    <script src="../projects.js"></script>
+    <script src="../site.js"></script>
+
+    <main class="study">
+      <h1 class="trim drawn" data-drawn="osmi workplace clusters"><span>osmi workplace clusters</span></h1>
+      <!-- project.js fills these in from "tags" in projects.js -->
+      <ul class="pills tags" aria-label="Topics"></ul>
+      <p class="lede">A study that clusters tech employees into groups by how they answered a mental health survey, to show an HR team where to&nbsp;start.</p>
+
+      <nav class="lead-links" aria-label="Project links">
+        <a href="https://github.com/tullio-official/osmi-workplace-clusters" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+      </nav>
+
+      <figure class="shot lead">
+        <picture>
+          <source media="(max-width: 720px)" srcset="groups-phone.svg" width="1080" height="1350">
+          <img src="groups.svg" width="1920" height="1280" alt="Dot chart of 1,146 tech employees in four groups that touch: 236 with no condition who feel safe talking about mental health, 251 with no condition who don’t, 275 with a condition who do, and 384 with a condition who don’t" fetchpriority="high">
+        </picture>
+        <figcaption>The 1,146 employees in two dimensions with PCA, one dot per employee, coloured by cluster</figcaption>
+      </figure>
+
+      <dl class="info">
+        <div>
+          <dt>Context</dt>
+          <dd>University course about unsupervised machine learning</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>Solo project</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>October 2026</dd>
+        </div>
+        <div>
+          <dt>Built with</dt>
+          <dd>
+            <p>Python</p>
+            <p class="tools">pandas, scikit-learn, Matplotlib, Jupyter, Git and GitHub</p>
+          </dd>
+        </div>
+      </dl>
+
+      <section>
+        <h2>The brief</h2>
+        <p>The dataset was the 2016 OSMI Mental Health in Tech survey, answered by 1,433 people who work in tech, of whom I kept the 1,146 employees. It was hard to work with, because many answers were missing and some fields, like gender, were typed in freely. The project brief asked to cluster the employees into groups by their answers, show the groups in a simple picture, describe each one, and suggest where an HR mental health programme should start. In addition to what the brief asked, I checked whether the groups hold up with other random seeds and a second clustering method, and kept age, gender, country and job role out of the clustering, so no group is based on identity.</p>
+      </section>
+
+      <section>
+        <h2>Result</h2>
+        <p>HR should start with the largest group: 384 people, about 34% of the employees, who have a mental health condition and don’t feel safe talking about it at work. For them, the process for taking leave should be clear and confidential, and managers should be trained. Both should be offered to everyone, because sorting real staff by their health would expose the people the programme wants to protect.</p>
+        <p>The four groups overlap, but they still help HR decide. With two groups, HR would only learn who has a condition, and that is health data it shouldn’t act on directly. Four groups also show who feels safe talking about it, which a company can change. The groups set what to do first, not who belongs where, so they don’t need sharp borders.</p>
+      </section>
+
+      <section>
+        <h2>Process</h2>
+        <ol class="steps">
+          <li>Explored and cleaned the survey: found out why so many answers were missing, dropped the self-employed since they have no employer, removed impossible ages and sorted the free-text gender answers by hand.</li>
+          <li>Picked the questions to group people by: only the ones about the current workplace and the employee’s own mental health.</li>
+          <li>Wrote the code in Python, in a Jupyter notebook: turning the answers into numbers, grouping the employees with k-means, and drawing the groups in two dimensions with PCA and t-SNE.</li>
+          <li>Chose four groups even though the score preferred two, because only four split people both by having a condition and by feeling safe talking about it at work.</li>
+          <li>Checked how stable the groups are, with other random seeds and a second clustering method.</li>
+          <li>Wrote a report that describes each group and suggests what HR could do for it, based on the WHO guidelines on mental health at work.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Reflections</h2>
+        <div class="pair">
+          <div class="for">
+            <h3>Key takeaways</h3>
+            <ul>
+              <li>Picking which questions go in decided what the groups show, more than the algorithm did.</li>
+              <li>The best score isn’t always the most useful answer: two groups scored best, but they only said who has a condition.</li>
+              <li>Most missing answers weren’t random, the survey just never asked those questions to some people.</li>
+            </ul>
+          </div>
+          <div class="divider"></div>
+          <div class="against">
+            <h3>What didn’t work</h3>
+            <ul>
+              <li>The groups overlap a lot, so many employees sit somewhere between two of them.</li>
+              <li>The second clustering method only partly agreed, and it drew the line between feeling safe and unsafe in a different place.</li>
+              <li>The survey is from 2016 and mostly men in the US, so it probably doesn’t match a real company.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <!-- project.js puts the repo's link, once the repo is public, and the song above this, and the next project in here. Without JavaScript this leads back to the list -->
+        <a class="next" href="../#projects">
+          <span class="kicker">Next project</span>
+          <span class="next-title">All my projects</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../project.js"></script>
+  <script>addEventListener("DOMContentLoaded", () => startWall(true));</script>
+  <span id="ready" hidden></span>
+</body>
+</html>

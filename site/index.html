@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tullio Bordone</title>
+<meta name="description" content="Developer and web designer in Brescia, Italy. I study Applied AI and build web tools and automations.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- what apps show when someone shares the link. set-address.py writes the site's address in here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tullio Bordone">
+<meta property="og:title" content="Tullio Bordone">
+<meta property="og:description" content="Developer and web designer in Brescia, Italy. I study Applied AI and build web tools and automations.">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tullio Bordone, developer and web designer, in front of a wall of code">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="code.css">
+<!-- what the first screen needs, the heaviest last -->
+<link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plus-jakarta-sans-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="spriter-helper/unsprited-finder.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cakra/cakra.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the first paint waits until the cards are there, so the page shows up whole -->
+<link rel="expect" href="#ready" blocking="render">
+<script src="wall.js" defer></script>
+</head>
+<body>
+  <main class="stage">
+    <canvas class="wall" aria-hidden="true"></canvas>
+    <canvas class="overlay" aria-hidden="true"></canvas>
+
+    <div class="frame">
+      <header class="topbar"><a class="name trim" href="./">Tullio Bordone</a></header>
+      <script src="projects.js"></script>
+      <script src="site.js"></script>
+
+      <section class="home">
+        <div class="intro">
+          <h1>I’m Tullio, a developer and web designer</h1>
+          <p class="now">Right now, I’m <em class="doing">studying Applied AI</em></p>
+          <noscript>
+            <!-- with JavaScript, the GitHub and email icons in the top bar do this. To show LinkedIn and the CV, put the address in href and take away "hidden" -->
+            <ul class="reach">
+              <li><a href="mailto:tulliobordonedev@gmail.com">tulliobordonedev@gmail.com</a></li>
+              <li><a href="https://github.com/tullio-official" target="_blank" rel="noopener">GitHub</a></li>
+              <li hidden><a href="" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li hidden><a href="">CV</a></li>
+            </ul>
+          </noscript>
+        </div>
+        <div class="cards"></div>
+      </section>
+
+      <section class="list" id="list" aria-label="All my projects" tabindex="-1" inert>
+        <div class="preview">
+          <!-- the same link as the row it shows, so the keyboard skips it -->
+          <a class="peek" tabindex="-1">
+            <h2 class="title trim"></h2>
+            <div class="thumbnail"></div>
+          </a>
+          <p class="text"></p>
+          <div class="meta">
+            <ul class="pills stack" aria-label="Made with"></ul>
+            <div class="links"></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <ol class="rows"></ol>
+      </section>
+    </div>
+  </main>
+
+  <noscript>
+    <!-- without JavaScript there are no cards, so the projects are plain links to their pages -->
+    <ul class="fallback">
+      <li><a href="spriter-helper/">Spriter Helper</a></li>
+      <li><a href="this-portfolio/">This portfolio</a></li>
+      <li><a href="osmi-workplace-clusters/">osmi workplace clusters</a></li>
+      <li><a href="fashion-mnist/">fashion-mnist</a></li>
+      <li><a href="spam-detection/">spam detection</a></li>
+      <li><a href="totemik/">totemik</a></li>
+    </ul>
+  </noscript>
+
+  <script src="page.js"></script>
+  <span id="ready" hidden></span>
+</body>
+</html>

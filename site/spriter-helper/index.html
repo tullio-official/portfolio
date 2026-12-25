@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" class="background-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spriter Helper | Tullio Bordone</title>
+<meta name="description" content="Web tools for people who draw sprites for Pokémon Infinite Fusion.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- what apps show when someone shares the link. set-address.py writes the site's address in here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tullio Bordone">
+<meta property="og:title" content="Spriter Helper | Tullio Bordone">
+<meta property="og:description" content="Web tools for people who draw sprites for Pokémon Infinite Fusion.">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spriter Helper, with its Unsprited Finder: a grid of fusions nobody has drawn yet">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../code.css">
+<link rel="stylesheet" href="../project.css">
+<!-- what the first screen needs, the heaviest last -->
+<link rel="preload" href="../fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/cakra/cakra.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the first paint waits until the page is whole, so the picture and the title can travel here from the page before -->
+<link rel="expect" href="#ready" blocking="render">
+<!-- the page's own background: the homepage's wall, and the sprites this page hangs in it -->
+<script src="../wall.js" defer></script>
+<script src="background.js" defer></script>
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <canvas class="wall"></canvas>
+    <canvas class="overlay"></canvas>
+  </div>
+  <div class="page">
+    <header class="topbar"><a class="name trim" href="../">Tullio Bordone</a></header>
+    <script src="../projects.js"></script>
+    <script src="../site.js"></script>
+
+    <main class="study">
+      <h1 class="trim drawn" data-drawn="SpRiTer helper"><span>Spriter Helper</span></h1>
+      <!-- project.js fills these in from "tags" in projects.js -->
+      <ul class="pills tags" aria-label="Topics"></ul>
+      <p class="lede">A website of tools for people who draw custom sprites for the fan game Pokémon Infinite&nbsp;Fusion.</p>
+
+      <!-- the tool only works on a computer, so phones get the video in place of "Try it" -->
+      <nav class="lead-links" aria-label="Project links">
+        <a class="try computer-only" href="https://tullio-official.github.io/pif-spriter-helper/" target="_blank" rel="noopener">Try it ↗</a>
+        <a href="https://github.com/tullio-official/pif-spriter-helper" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+      </nav>
+
+      <figure class="shot lead computer-only">
+        <img src="unsprited-finder.webp" width="1920" height="1184" alt="Unsprited Finder: a grid of fusions with no custom sprite yet, and a side panel with the selected one, Snubbull/Noivern" fetchpriority="high">
+        <figcaption>Unsprited Finder: random fusions nobody has drawn yet, with filters to customise the search</figcaption>
+      </figure>
+
+      <figure class="shot lead phone-only">
+        <video class="demo" muted loop playsinline controls preload="none" width="1088" height="1360" poster="tool-in-use-still.webp" aria-label="Unsprited Finder and Palette Library in use: a search for Garchomp, a fusion nobody has drawn, then a Garchomp palette copied as a picture">
+          <!-- the same video twice: a third of the size for browsers that know the newer format, and one for all the others -->
+          <source src="tool-in-use-small.mp4" type='video/mp4; codecs="av01.0.08M.10"'>
+          <source src="tool-in-use.mp4" type="video/mp4">
+        </video>
+        <figcaption>Unsprited Finder and Palette Library in use. Both tools need a computer screen</figcaption>
+      </figure>
+
+      <dl class="info">
+        <div>
+          <dt>Context</dt>
+          <dd>Personal project for the Pokémon Infinite Fusion spriting community</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>Solo project</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>October 2026</dd>
+        </div>
+        <div>
+          <dt>Built with</dt>
+          <dd>
+            <p>HTML, CSS, JavaScript, Python</p>
+            <p class="tools">requests, Pillow, NumPy, scikit-learn, GitHub Actions, GitHub Pages, Git and GitHub</p>
+          </dd>
+        </div>
+      </dl>
+
+      <section>
+        <h2>The brief</h2>
+        <p>In Pokémon Infinite Fusion, any two Pokémon can be fused, and the community draws a custom sprite for each fusion. I wanted a quick way to find fusions that nobody had drawn yet, since a random pick helps me get started. Sprites also follow strict colour rules, so I built a Palette Library as well: for any Pokémon, it shows every colour palette spriters have used for it, split into colour ramps and ready to copy into a drawing app.</p>
+      </section>
+
+      <section>
+        <h2>Result</h2>
+        <p>The site is online and anyone can use it. In October 2026, the Palette Library covered 576 Pokémon and about 212,000 palettes. Every Monday, GitHub rebuilds the palettes and publishes the site, so it keeps up with new sprites autonomously. New features are on pause while I focus on university, but the weekly update still runs.</p>
+
+        <figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="palette-library-phone.webp" width="1128" height="1368">
+            <img src="palette-library.webp" width="1920" height="1184" alt="Palette Library: Charizard’s palettes in a grid, and a side panel with one palette split into colour ramps and buttons to copy it" loading="lazy">
+          </picture>
+          <figcaption>Palette Library: every palette spriters have used for a Pokémon, split into colour ramps, with buttons to copy it</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Process</h2>
+        <ol class="steps">
+          <li>Started with a small Python script that lists the fusions with no custom sprite, then planned one site for several tools, with written rules for colours and wording.</li>
+          <li>
+            Designed the look: pixel art text boxes and icons, pixel fonts, a light and a dark theme, everything placed on a strict pixel grid so the sprites stay sharp.
+            <figure class="shot">
+              <picture>
+                <source media="(max-width: 720px)" srcset="light-and-dark-phone.webp" width="960" height="1320">
+                <img src="light-and-dark.webp" width="1920" height="1184" alt="Unsprited Finder in both themes at once, light on the left and dark on the right, split by a diagonal line" loading="lazy">
+              </picture>
+              <figcaption>Light and dark theme: the site follows the computer’s setting, and a button in the sidebar switches between the two</figcaption>
+            </figure>
+            <figure class="shot">
+              <picture>
+                <source media="(max-width: 720px)" srcset="pixel-grid-phone.webp" width="1280" height="1184">
+                <img src="pixel-grid.webp" width="1920" height="1184" alt="A close view of Unsprited Finder with its pixel grid showing behind the title, the icons and the fusions" loading="lazy">
+              </picture>
+              <figcaption>Up close: text, icons and sprites all sit on the same pixel grid</figcaption>
+            </figure>
+          </li>
+          <li>Wrote the code for the tools in JavaScript, and wrote Python scripts that download every sprite sheet and pull out the palettes.</li>
+          <li>Built the colour ramp sorter: labelled real palettes by hand, trained a small model on them, and tested it on palettes it had never seen.</li>
+          <li>Set up the weekly job on GitHub Actions: every Monday, it checks for new or changed sprites, rebuilds the palettes and publishes the site.</li>
+          <li>Put it online, took feedback from spriters on Discord, and logged every bug and idea, theirs and mine, as an issue on GitHub, labelled by tool.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Reflections</h2>
+        <div class="pair">
+          <div class="for">
+            <h3>Key takeaways</h3>
+            <ul>
+              <li>Teaching a small model from palettes I labelled by hand worked better than writing the sorting rules myself, with the score on new palettes going from 0.63 to 0.76.</li>
+              <li>Pixel art on a website only stays sharp if every size is a whole multiple of the pixel, so the whole layout sits on an 8&nbsp;px grid and never mixes pixel sizes, which spriters call mixels.</li>
+              <li>People using it found problems I would never have tested, like how the palette images paste into Clip Studio Paint.</li>
+            </ul>
+          </div>
+          <div class="divider"></div>
+          <div class="against">
+            <h3>What didn’t work</h3>
+            <ul>
+              <li>The ramp sorter still doesn’t group the colours the way a spriter would every time.</li>
+              <li>The first full palette build stopped halfway, so the build now only processes new or changed sprites.</li>
+              <li>It reads the sprite lists and sheets straight from the game’s own servers, so if those files move, the tools stop updating.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <!-- project.js puts the repo's link, once the repo is public, and the song above this, and the next project in here. Without JavaScript this leads back to the list -->
+        <a class="next" href="../#projects">
+          <span class="kicker">Next project</span>
+          <span class="next-title">All my projects</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../project.js"></script>
+  <span id="ready" hidden></span>
+</body>
+</html>

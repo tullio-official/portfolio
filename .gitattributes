@@ -1,0 +1,5 @@
+# the same line endings on every computer
+* text=auto eol=lf
+
+# Python for the live totemik, kept exactly as Pyodide made it and left out of GitHub's language count
+site/totemik/try/pyodide-*/** -text linguist-vendored

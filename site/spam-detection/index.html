@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" class="background-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spam detection | Tullio Bordone</title>
+<meta name="description" content="A machine learning model that tells spam text messages from normal ones.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- what apps show when someone shares the link. set-address.py writes the site's address in here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tullio Bordone">
+<meta property="og:title" content="spam detection | Tullio Bordone">
+<meta property="og:description" content="A machine learning model that tells spam text messages from normal ones.">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="spam detection, with the scores of its two models in the terminal">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../code.css">
+<link rel="stylesheet" href="../project.css">
+<!-- what the first screen needs, the heaviest last -->
+<link rel="preload" href="../fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/cakra/cakra.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the first paint waits until the page is whole, so the picture and the title can travel here from the page before -->
+<link rel="expect" href="#ready" blocking="render">
+<!-- the page's own background: the homepage's wall, and the words this page puts on it -->
+<script src="../wall.js" defer></script>
+<script src="background.js" defer></script>
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <canvas class="wall"></canvas>
+    <canvas class="overlay"></canvas>
+  </div>
+  <div class="page">
+    <header class="topbar"><a class="name trim" href="../">Tullio Bordone</a></header>
+    <script src="../projects.js"></script>
+    <script src="../site.js"></script>
+
+    <main class="study">
+      <h1 class="trim drawn" data-drawn="spam detectioN"><span>spam detection</span></h1>
+      <!-- project.js fills these in from "tags" in projects.js -->
+      <ul class="pills tags" aria-label="Topics"></ul>
+      <p class="lede">A machine learning model that reads a text message and says if it’s spam or a normal&nbsp;message.</p>
+
+      <nav class="lead-links" aria-label="Project links">
+        <a href="https://github.com/tullio-official/spam-detection" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+      </nav>
+
+      <figure class="shot lead">
+        <picture>
+          <source media="(max-width: 720px)" srcset="run-phone.webp" width="1080" height="1528">
+          <img src="run.webp" width="1920" height="1280" alt="The end of a run in the terminal: a table with the same scores for Naive Bayes and Logistic Regression, then a prize message labelled spam and a lunch message labelled ham" fetchpriority="high">
+        </picture>
+        <figcaption>A run in the terminal: the scores of both models on the test set, then the labels the program gives to two new messages, spam and normal (“ham”)</figcaption>
+      </figure>
+
+      <dl class="info">
+        <div>
+          <dt>Context</dt>
+          <dd>University course about natural language processing</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>Solo project</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>July 2026</dd>
+        </div>
+        <div>
+          <dt>Built with</dt>
+          <dd>
+            <p>Python</p>
+            <p class="tools">pandas, spaCy, scikit-learn, Git and GitHub</p>
+          </dd>
+        </div>
+      </dl>
+
+      <section>
+        <h2>The brief</h2>
+        <p>A system that learns from a labelled collection of spam and non-spam messages. It is first tested on messages it has never seen, then it labels new ones. The project brief asked for a small dataset first, then a bigger one. In addition to what the brief asked, I trained two models instead of one, Naive Bayes and Logistic Regression, and the program picks the better one by itself.</p>
+      </section>
+
+      <section>
+        <h2>Result</h2>
+        <p>On 1,115 messages it had never seen, the program caught 116 of the 149 spam messages and flagged 1 of the 966 normal ones by mistake. Both models got the same scores, so it uses Naive Bayes, the simpler and faster one. More examples of spam would likely help it more than a bigger model, since more data is what made the difference here.</p>
+      </section>
+
+      <section>
+        <h2>Process</h2>
+        <ol class="steps">
+          <li>Picked the dataset and the approach: a public collection of English text messages, two models to compare, and TF-IDF to turn the words into numbers.</li>
+          <li>Wrote the code in Python, one step at a time: loading and counting the messages, cleaning the text with spaCy, and splitting it into a training set and a test set.</li>
+          <li>Trained both models twice, first on a small slice of the messages and then on all of them, to see how much the amount of data changes the result.</li>
+          <li>Tested both on messages they never saw during training, and added a small function that labels any new message as spam or not.</li>
+          <li>Wrote a report on the choices and the results.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Reflections</h2>
+        <div class="pair">
+          <div class="for">
+            <h3>Key takeaways</h3>
+            <ul>
+              <li>More data did more than a better model: on the small slice, one model caught 13% of the spam and the other 1%, while on the full set, both caught about 80%.</li>
+              <li>Accuracy alone is misleading here, since a model that calls every message normal is already right 87% of the time.</li>
+              <li>The two models ended up with exactly the same scores, so the simpler one was enough.</li>
+            </ul>
+          </div>
+          <div class="divider"></div>
+          <div class="against">
+            <h3>What didn’t work</h3>
+            <ul>
+              <li>It only knows the words it saw in training, so new spam wording or another language would fool it.</li>
+              <li>It was tested only on messages from the same collection, so real messages might give different numbers.</li>
+              <li>About 20% of spam messages still get through.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <!-- project.js puts the repo's link, once the repo is public, and the song above this, and the next project in here. Without JavaScript this leads back to the list -->
+        <a class="next" href="../#projects">
+          <span class="kicker">Next project</span>
+          <span class="next-title">All my projects</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../project.js"></script>
+  <span id="ready" hidden></span>
+</body>
+</html>

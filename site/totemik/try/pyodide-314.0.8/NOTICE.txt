@@ -1,0 +1,6 @@
+Pyodide 314.0.8: Python 3.14 for browsers, with SQLite.
+Licence: Mozilla Public License 2.0, https://www.mozilla.org/MPL/2.0/
+Source: https://github.com/pyodide/pyodide
+
+python_stdlib.zip holds only the parts of Python's standard library that totemik uses.
+Python's licence: https://docs.python.org/3/license.html

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<!-- this page shows up at any wrong address, however deep, so everything in it starts from the top of the site -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/code.css">
+<link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cakra/cakra.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="expect" href="#ready" blocking="render">
+<script src="/wall.js" defer></script>
+<style>
+  /* the words stay up under the top bar, where the number leaves them room */
+  @media (min-width: 1024px) {
+    .intro { margin: calc(72px - 0.35 * var(--short)) 0 auto; }
+  }
+
+  /* this line never changes, so it needs no room to grow */
+  .now { min-height: 0; }
+
+  /* the number sits where the homepage has its cards, on the same bottom line, just bright enough to read */
+  .number {
+    --cap: 0.7;
+    --leading: 0.7em;
+    position: absolute;
+    left: 43px;
+    bottom: 40px;
+    font-family: var(--display);
+    font-size: calc(560px - 0.8 * var(--short));
+    color: var(--border);
+  }
+
+  @media (max-width: 1023px) {
+    .number {
+      position: static;
+      margin: 96px 0 0;
+      font-size: min(47vw, 420px);
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <canvas class="wall" aria-hidden="true"></canvas>
+    <canvas class="overlay" aria-hidden="true"></canvas>
+
+    <div class="frame">
+      <header class="topbar"><a class="name trim" href="/">Tullio Bordone</a></header>
+      <script src="/projects.js"></script>
+      <script src="/site.js"></script>
+
+      <section class="home">
+        <div class="intro">
+          <h1>There’s no page here</h1>
+          <p class="now">The link may be old or have a typo</p>
+          <ul class="reach">
+            <li><a href="/">Go to the homepage</a></li>
+            <li><a href="/#projects">See all my projects</a></li>
+          </ul>
+        </div>
+        <p class="number trim" aria-hidden="true">404</p>
+      </section>
+    </div>
+  </main>
+
+  <script>addEventListener("DOMContentLoaded", () => startWall(false));</script>
+  <span id="ready" hidden></span>
+</body>
+</html>
