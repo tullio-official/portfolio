@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-ADDRESS = ""  # like "https://example.com"
+ADDRESS = "https://tulliobordone.com"
 
 SITE = Path(__file__).parent / "site"
 IMAGE = re.compile(r'<meta property="og:image" content="[^"]*">')

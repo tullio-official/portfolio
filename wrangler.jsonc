@@ -1,0 +1,13 @@
+{
+  // the site as it is, no build step: Cloudflare serves the site folder
+  "name": "tullio-bordone",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  },
+  // only the real domain, no second copy of the site on a workers.dev address
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "tulliobordone.com", "custom_domain": true }]
+}
