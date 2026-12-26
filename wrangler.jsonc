@@ -1,6 +1,6 @@
 {
   // the site as it is, no build step: Cloudflare serves the site folder
-  "name": "tullio-bordone",
+  "name": "portfolio",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./site",
