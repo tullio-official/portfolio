@@ -8,6 +8,7 @@
 // phone: the closer cut of it that phones get on the project's page. small: a version with bigger labels, for the places where the picture is small.
 // public: whether visitors can open the repo. While it's false, no page shows its GitHub link; true puts the link on the project's page, at the top and at the end, and in the list.
 // hidden: true keeps a project in the code but off the site, and out of the count in the top bar.
+// italian: what changes on the Italian pages, which are under it/. Everything it doesn't have stays the same there. Change the texts in both languages together.
 // song: what was on repeat while coding it, for the end of its page; without one the page shows nothing. title and artist as Spotify writes them, link from its Share > Copy link to song without the ?si= part, lang when the words aren't English, so the letters and the screen reader's voice are right, and cover, the album's picture, whole and square. Delete the cover part (and its file) and the card shows a drawn record instead.
 const projects = [
   {
@@ -26,6 +27,12 @@ const projects = [
     home: true,
     page: "spriter-helper/",
     song: { title: "Pop Off Pop Off", artist: "KiiiKiii", link: "https://open.spotify.com/track/3iHzvU39BS03PD0zpNa19b", cover: "spriter-helper/cover.webp" },
+    italian: {
+      card: "Web tools per chi disegna sprite per Pokémon Infinite Fusion.",
+      text: "Web tools per chi disegna sprite per Pokémon Infinite Fusion, un fan game in cui si possono fondere due Pokémon qualsiasi. Mostrano quali fusioni non ha ancora disegnato nessuno e quali colori hanno usato gli altri\u00a0spriter.",
+      tags: ["Sviluppo web", "Automazione"],
+      alt: "Unsprited Finder di Spriter Helper: una griglia di fusioni che non ha ancora disegnato nessuno",
+    },
   },
   {
     name: "This portfolio",
@@ -42,6 +49,16 @@ const projects = [
     home: true,
     page: "this-portfolio/",
     song: { title: "체포하겠어", artist: "ILLIT", lang: "ko", link: "https://open.spotify.com/track/30T1Q5lsYzCEKzifUWwFWM", cover: "this-portfolio/cover.webp" },
+    italian: {
+      name: "Questo portfolio",
+      display: "questo portfolio",
+      card: "Un sito portfolio moderno e semplice, con una pagina per ogni progetto e uno sfondo fatto con il suo stesso codice.",
+      text: "Un sito portfolio moderno e semplice, con una pagina per ogni progetto e uno sfondo fatto con il suo stesso codice.",
+      tags: ["Web design", "Sviluppo web"],
+      picture: { src: "it/this-portfolio/homepage.webp", width: 1920, height: 1200 },
+      phone: { src: "it/this-portfolio/homepage-phone.webp", width: 1290, height: 1350 },
+      alt: "La homepage di questo sito, con il muro di codice dietro ai progetti",
+    },
   },
   {
     name: "osmi workplace clusters",
@@ -59,6 +76,15 @@ const projects = [
     home: true,
     page: "osmi-workplace-clusters/",
     song: { title: "Know My Name", artist: "True Damage, League of Legends, Sofía Reyes, VIC MENSA, Coco Jones, SOYEON, i-dle", link: "https://open.spotify.com/track/3s2YCL5LHLzXWbw7ezQru3", cover: "osmi-workplace-clusters/cover.webp" },
+    italian: {
+      card: "Uno studio per i team HR. Divide in gruppi 1.146 dipendenti del settore tech in base alle loro risposte a un sondaggio sulla salute mentale.",
+      text: "Uno studio per i team HR. Divide in gruppi 1.146 dipendenti del settore tech in base alle loro risposte a un sondaggio sulla salute mentale. Si parte dal gruppo più grande: chi ha un disturbo mentale e non si sente al sicuro a parlarne al lavoro.",
+      tags: ["IA", "Machine learning", "Unsupervised learning", "Clustering"],
+      picture: { src: "it/osmi-workplace-clusters/groups.svg", width: 1920, height: 1280 },
+      phone: { src: "it/osmi-workplace-clusters/groups-phone.svg", width: 1080, height: 1350 },
+      small: { src: "it/osmi-workplace-clusters/groups-card.svg", width: 1440, height: 960 },
+      alt: "Grafico a punti di dipendenti del settore tech in quattro gruppi colorati che si toccano",
+    },
   },
   {
     name: "fashion-mnist",
@@ -74,6 +100,12 @@ const projects = [
     alt: "10 small photos of shirts and what the network predicted for them",
     page: "fashion-mnist/",
     song: { title: "Une seule vie", artist: "Angèle", lang: "fr", link: "https://open.spotify.com/track/3m1TLSxcCwT2CfIqKfQWuG", cover: "fashion-mnist/cover.webp" },
+    italian: {
+      card: "Due modelli di computer vision che dividono foto di vestiti in categorie, messi a confronto per i negozi online.",
+      text: "Due modelli di computer vision che dividono foto di vestiti in categorie, messi a confronto per i negozi online.",
+      tags: ["IA", "Machine learning", "Computer vision"],
+      alt: "10 piccole foto di camicie e cosa ha previsto la rete",
+    },
   },
   {
     name: "spam detection",
@@ -90,6 +122,12 @@ const projects = [
     alt: "The end of a run of spam detection in the terminal: the scores of its two models, then two messages it labelled",
     page: "spam-detection/",
     song: { title: "Lost in Proof", artist: "HEART OF WOMAN", link: "https://open.spotify.com/track/0NUab1Hd5VSFickV3HOy9M", cover: "spam-detection/cover.webp" },
+    italian: {
+      card: "Un modello di machine learning che distingue gli SMS di spam da quelli normali.",
+      text: "Un modello di machine learning che distingue gli SMS di spam da quelli normali.",
+      tags: ["IA", "Machine learning", "Natural language processing"],
+      alt: "La fine di un’esecuzione di spam detection nel terminale: i punteggi dei due modelli, poi due messaggi che ha etichettato",
+    },
   },
   {
     name: "totemik",
@@ -106,6 +144,12 @@ const projects = [
     alt: "totemik’s menu in the terminal, then its five totems with their levels and progress bars",
     page: "totemik/",
     song: { title: "mosi mosi?", artist: "楽音", lang: "ja", link: "https://open.spotify.com/track/76oCvJj6LRoed2754GybpH", cover: "totemik/cover.webp" },
+    italian: {
+      card: "Un habit tracker CLI. Ogni categoria di abitudini ha un totem di un animale che sale di livello quando le abitudini vengono completate.",
+      text: "Un habit tracker CLI, con abitudini giornaliere e settimanali. Conta i giorni e le settimane di fila, e ha cinque totem di animali che salgono di livello quando le loro abitudini vengono completate e perdono punti quando vengono trascurate troppo a lungo.",
+      tags: ["App CLI", "Programmazione a oggetti"],
+      alt: "Il menu di totemik nel terminale, poi i suoi cinque totem con i livelli e le barre dei progressi",
+    },
   },
   {
     name: "Ludenda",

@@ -1,7 +1,10 @@
 // the live totemik on its own page: "Try it" puts a terminal in place of the picture and runs the program in it.
 // Until then the page only has this file. Python and totemik, 4.5 MB, are downloaded on the click
 
-const LIVE_CAPTION = "The code from GitHub, running in the browser. Reloading the page brings back the example data";
+const LIVE_CAPTION = say(
+  "The code from GitHub, running in the browser. Reloading the page brings back the example data",
+  "Il codice preso da GitHub, in esecuzione nel browser. Ricaricando la pagina tornano i dati di esempio",
+);
 const BAR_WIDTH = 20;
 // the totems' lines have up to 56 characters. Anything longer than this wraps instead of getting smaller
 const WIDEST_LINE = 58;
@@ -17,9 +20,9 @@ function make(tag, attributes = {}, text = "") {
 /** Get the terminal ready to take the place of a figure's picture. */
 function prepareTerminal(button, figure, workerUrl) {
   const picture = figure.querySelector("picture");
-  const terminal = make("div", { class: "terminal", tabindex: 0, role: "group", "aria-label": "totemik, running" });
+  const terminal = make("div", { class: "terminal", tabindex: 0, role: "group", "aria-label": say("totemik, running", "totemik, in esecuzione") });
   const output = make("div", { role: "log" });
-  const form = make("form", { hidden: "", autocomplete: "off" });
+  const form = make("form", { hidden: "", autocomplete: "off", lang: "en" });
   const question = make("label", { for: "answer" });
   // the placeholder is a space, so the CSS can tell when nothing is typed yet
   const field = make("input", { id: "answer", placeholder: " ", spellcheck: "false", autocapitalize: "off", autocorrect: "off", enterkeyhint: "enter" });
@@ -35,7 +38,8 @@ function prepareTerminal(button, figure, workerUrl) {
 
   /** Show text the program printed. Everything between two questions is one block. */
   function print(text) {
-    block ??= output.appendChild(make("div"));
+    // totemik itself speaks English on every page
+    block ??= output.appendChild(make("div", { lang: "en" }));
     block.append(text);
     keepColumns(block);
     scrollDown();
@@ -85,7 +89,7 @@ function prepareTerminal(button, figure, workerUrl) {
   function answer(text) {
     if (!asking) return;
     asking = false;
-    const line = make("div", {}, question.textContent);
+    const line = make("div", { lang: "en" }, question.textContent);
     line.append(make("span", { class: "typed" }, `${text}\n`));
     output.append(line);
     output.querySelectorAll(".option").forEach((option) => (option.disabled = true));
@@ -98,7 +102,7 @@ function prepareTerminal(button, figure, workerUrl) {
   function showLoading(share) {
     const bar = "=".repeat(Math.floor(share * BAR_WIDTH)).padEnd(BAR_WIDTH);
     block ??= output.appendChild(make("div"));
-    block.textContent = `Loading  [${bar}]  ${Math.floor(share * 100)}%`;
+    block.textContent = `${say("Loading", "Caricamento")}  [${bar}]  ${Math.floor(share * 100)}%`;
     keepColumns(block);
   }
 
@@ -133,7 +137,7 @@ function prepareTerminal(button, figure, workerUrl) {
       worker.terminate();
       output.replaceChildren();
       block = null;
-      pause("totemik didn’t load.\n\n", "Try again", load);
+      pause(`${say("totemik didn’t load.", "totemik non si è caricato.")}\n\n`, say("Try again", "Riprova"), load);
     };
     worker = new Worker(workerUrl, { type: "module" });
     worker.addEventListener("error", fail);
@@ -150,7 +154,7 @@ function prepareTerminal(button, figure, workerUrl) {
         print(output.hasChildNodes() ? data.text : data.text.trimStart());
       }
       if (data.type === "ask") ask(data.prompt);
-      if (data.type === "end") pause("\n", "Start again", () => worker.postMessage(""));
+      if (data.type === "end") pause("\n", say("Start again", "Ricomincia"), () => worker.postMessage(""));
       if (data.type === "failed") fail();
     });
   }

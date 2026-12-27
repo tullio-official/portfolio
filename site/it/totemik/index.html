@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="it" class="background-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>totemik | Tullio Bordone</title>
+<meta name="description" content="Un habit tracker CLI. Ogni categoria di abitudini ha un totem di un animale che sale di livello quando le abitudini vengono completate.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<!-- what apps show when someone shares the link. set-address.py writes the site's address in here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tullio Bordone">
+<meta property="og:title" content="totemik | Tullio Bordone">
+<meta property="og:description" content="Un habit tracker CLI. Ogni categoria di abitudini ha un totem di un animale che sale di livello quando le abitudini vengono completate.">
+<meta property="og:url" content="https://tulliobordone.com/it/totemik/">
+<link rel="canonical" href="https://tulliobordone.com/it/totemik/">
+<link rel="alternate" hreflang="en" href="https://tulliobordone.com/totemik/">
+<link rel="alternate" hreflang="it" href="https://tulliobordone.com/it/totemik/">
+<link rel="alternate" hreflang="x-default" href="https://tulliobordone.com/totemik/">
+<meta property="og:image" content="https://tulliobordone.com/totemik/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="totemik, con i suoi cinque totem nel terminale, i livelli e le barre dei progressi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../code.css">
+<link rel="stylesheet" href="../../project.css">
+<!-- what the first screen needs, the heaviest last -->
+<link rel="preload" href="../../fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/cakra/cakra.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the first paint waits until the page is whole, so the picture and the title can travel here from the page before -->
+<link rel="expect" href="#ready" blocking="render">
+<!-- the homepage's code wall. For words of its own, a page brings a background.js like spam detection's, in place of the script at the end -->
+<script src="../../wall.js" defer></script>
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <canvas class="wall"></canvas>
+    <canvas class="overlay"></canvas>
+  </div>
+  <div class="page">
+    <header class="topbar"><a class="name trim" href="../">Tullio Bordone</a><a href="../../totemik/" hreflang="en" lang="en">English</a></header>
+    <script src="../../projects.js"></script>
+    <script src="../../site.js"></script>
+
+    <main class="study">
+      <h1 class="trim drawn" data-drawn="TOTeMik"><span>totemik</span></h1>
+      <!-- project.js fills these in from "tags" in projects.js -->
+      <ul class="pills tags" aria-label="Argomenti"></ul>
+      <p class="lede">Un habit tracker CLI con streak, statistiche e un sistema di&nbsp;livelli.</p>
+
+      <nav class="lead-links" aria-label="Link del progetto">
+        <button class="try" type="button">Provalo ↓</button>
+        <a href="https://github.com/tullio-official/totemik" target="_blank" rel="noopener">Vedi il codice su GitHub ↗</a>
+      </nav>
+
+      <!-- try/terminal.js puts a terminal running totemik in place of this picture -->
+      <figure class="shot lead runs">
+        <picture>
+          <source media="(max-width: 720px)" srcset="../../totemik/totems-phone.webp" width="1080" height="352">
+          <img src="../../totemik/totems.webp" width="1920" height="1280" alt="Il menu di totemik nel terminale, poi i suoi cinque totem con i livelli e le barre dei progressi: orso al livello 6, gufo al livello 5, castoro e volpe al livello 3, lupo al livello 2" fetchpriority="high">
+        </picture>
+        <figcaption>I cinque totem, ognuno con il suo livello e i progressi verso il successivo</figcaption>
+      </figure>
+
+      <dl class="info">
+        <div>
+          <dt>Contesto</dt>
+          <dd>Corso universitario di programmazione a oggetti in Python</dd>
+        </div>
+        <div>
+          <dt>Ruolo</dt>
+          <dd>Progetto individuale</dd>
+        </div>
+        <div>
+          <dt>Periodo</dt>
+          <dd>Da giugno a luglio 2026</dd>
+        </div>
+        <div>
+          <dt>Realizzato con</dt>
+          <dd>
+            <p>Python</p>
+            <p class="tools">SQLite, pytest, Lucidchart, Git e GitHub</p>
+          </dd>
+        </div>
+      </dl>
+
+      <section>
+        <h2>Il brief</h2>
+        <p>Un habit tracker che funziona nel terminale. Il brief del progetto chiedeva abitudini giornaliere e settimanali, streak (i giorni o le settimane di fila in cui un’abitudine viene completata), dati che non si azzerano tra una sessione e l’altra e statistiche scritte in stile funzionale. Oltre a quello che chiedeva il brief, ho aggiunto i totem: ogni abitudine appartiene a una di cinque categorie (Body, Mind, Kin, Craft, Self), e ogni categoria ha un totem di un animale (orso, gufo, lupo, castoro, volpe) che sale di livello quando le sue abitudini vengono completate e perde punti quando vengono trascurate troppo a lungo.</p>
+      </section>
+
+      <section>
+        <h2>Risultato</h2>
+        <p>Un’app funzionante che parte con un solo comando e non richiede altro che Python. Contiene 10 abitudini di esempio e quattro settimane di storico, i dati restano quando l’app viene chiusa e riaperta, e tutti i 33 test automatici passano. Completare un’abitudine aggiunge subito punti al suo totem.</p>
+      </section>
+
+      <section>
+        <h2>Processo</h2>
+        <ol class="steps">
+          <li>
+            Ho progettato l’app: tre classi (Habit, Category, HabitTracker), le tabelle del database e un diagramma delle classi UML disegnato in Lucidchart.
+            <figure class="diagram">
+              <!-- on phones the sheet scrolls sideways, so the diagram's text stays big enough to read -->
+              <div class="sheet">
+                <img src="../../totemik/class-diagram.svg" width="1886" height="722" alt="Diagramma delle classi UML di totemik: HabitTracker contiene cinque oggetti Category e un numero qualsiasi di oggetti Habit, e il modulo analytics li legge entrambi" loading="lazy">
+              </div>
+              <figcaption>Il diagramma delle classi, con le tre classi e cosa fa ognuna</figcaption>
+            </figure>
+          </li>
+          <li>Ho progettato il sistema dei totem: quanti punti dà un’abitudine, quanto diventano più difficili i livelli e quanto in fretta un totem perde punti. Poi l’ho ribilanciato, perché i livelli alti erano troppo punitivi.</li>
+          <li>Ho scritto il codice in Python: le classi, un database SQLite perché niente si azzeri tra una sessione e l’altra, il menu numerato e le statistiche con map, filter e reduce.</li>
+          <li>Ho aggiunto 10 abitudini con quattro settimane di dati di esempio, così al primo avvio c’è già qualcosa da vedere.</li>
+          <li>L’ho testata con pytest, usando i dati di esempio per controllare gli streak.</li>
+          <li>Ho scritto una breve relazione sulla progettazione, su cosa è andato bene e cosa no.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Riflessioni</h2>
+        <div class="pair">
+          <div class="for">
+            <h3>Cosa ho imparato</h3>
+            <ul>
+              <li>Gli streak sono più complicati di quanto sembrano: due completamenti nello stesso giorno devono contare una volta sola.</li>
+              <li>map, filter e reduce rendono brevi i report, ma a volte un semplice ciclo è più facile da leggere.</li>
+              <li>Le meccaniche di gioco vanno regolate con cura: i numeri dei totem mi sono sembrati giusti solo dopo un ribilanciamento.</li>
+            </ul>
+          </div>
+          <div class="divider"></div>
+          <div class="against">
+            <h3>Cosa non ha funzionato</h3>
+            <ul>
+              <li>La percentuale di completamento a 30 giorni conta ogni completamento, quindi un’abitudine giornaliera completata due volte in un giorno può superare il 100%.</li>
+              <li>Le abitudini si scelgono scrivendo il loro nome esatto, quindi con un errore di battitura esce solo “<span lang="en">No habit by that name.</span>”</li>
+              <li>Funziona solo nel terminale, e i totem meriterebbero una piccola interfaccia grafica.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <!-- project.js puts the repo's link, once the repo is public, and the song above this, and the next project in here. Without JavaScript this leads back to the list -->
+        <a class="next" href="../#projects">
+          <span class="kicker">Prossimo progetto</span>
+          <span class="next-title">Tutti i progetti</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../project.js"></script>
+  <script src="../../totemik/try/terminal.js"></script>
+  <script>addEventListener("DOMContentLoaded", () => startWall(true));</script>
+  <span id="ready" hidden></span>
+</body>
+</html>

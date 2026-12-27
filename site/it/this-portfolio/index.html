@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questo portfolio | Tullio Bordone</title>
+<meta name="description" content="Un sito portfolio moderno e semplice, con una pagina per ogni progetto e uno sfondo fatto con il suo stesso codice.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<!-- what apps show when someone shares the link. set-address.py writes the site's address in here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tullio Bordone">
+<meta property="og:title" content="Questo portfolio | Tullio Bordone">
+<meta property="og:description" content="Un sito portfolio moderno e semplice, con una pagina per ogni progetto e uno sfondo fatto con il suo stesso codice.">
+<meta property="og:url" content="https://tulliobordone.com/it/this-portfolio/">
+<link rel="canonical" href="https://tulliobordone.com/it/this-portfolio/">
+<link rel="alternate" hreflang="en" href="https://tulliobordone.com/this-portfolio/">
+<link rel="alternate" hreflang="it" href="https://tulliobordone.com/it/this-portfolio/">
+<link rel="alternate" hreflang="x-default" href="https://tulliobordone.com/this-portfolio/">
+<meta property="og:image" content="https://tulliobordone.com/it/this-portfolio/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Questo portfolio, con la homepage e il suo muro di codice">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../code.css">
+<link rel="stylesheet" href="../../project.css">
+<!-- what the first screen needs, the heaviest last -->
+<link rel="preload" href="../../fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/cakra/cakra.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the first paint waits until the page is whole, so the picture and the title can travel here from the page before -->
+<link rel="expect" href="#ready" blocking="render">
+<!-- the page's own background: what draws it, and what connects it to the switch, which is in the title -->
+<script src="../../wall.js" defer></script>
+<script src="../../this-portfolio/background.js" defer></script>
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <canvas class="wall"></canvas>
+    <canvas class="overlay"></canvas>
+  </div>
+  <div class="page">
+    <header class="topbar"><a class="name trim" href="../">Tullio Bordone</a><a href="../../this-portfolio/" hreflang="en" lang="en">English</a></header>
+    <script src="../../projects.js"></script>
+    <script src="../../site.js"></script>
+
+    <main class="study">
+      <h1 class="trim drawn" data-drawn="questo portfolio" data-switch="Muro di codice"><span>Questo portfolio</span></h1>
+      <!-- project.js fills these in from "tags" in projects.js -->
+      <ul class="pills tags" aria-label="Argomenti"></ul>
+      <p class="lede">Questo sito: una pagina per ogni progetto e una homepage in una sola schermata, con il codice del sito sullo sfondo, che reagisce al&nbsp;mouse.</p>
+
+      <nav class="lead-links" aria-label="Link del progetto">
+        <a href="https://github.com/tullio-official/portfolio" target="_blank" rel="noopener">Vedi il codice su GitHub ↗</a>
+      </nav>
+
+      <figure class="shot lead">
+        <picture>
+          <source media="(max-width: 720px)" srcset="homepage-phone.webp" width="1290" height="1350">
+          <img src="homepage.webp" width="1920" height="1200" alt="La homepage: il nome di Tullio, due righe su cosa fa e tre schede di progetti, con del codice appena visibile dietro a tutto" fetchpriority="high">
+        </picture>
+        <figcaption>La homepage su computer</figcaption>
+      </figure>
+
+      <dl class="info">
+        <div>
+          <dt>Contesto</dt>
+          <dd>Progetto personale</dd>
+        </div>
+        <div>
+          <dt>Ruolo</dt>
+          <dd>Progetto individuale</dd>
+        </div>
+        <div>
+          <dt>Periodo</dt>
+          <dd>Da ottobre a dicembre 2026</dd>
+        </div>
+        <div>
+          <dt>Realizzato con</dt>
+          <dd>
+            <p>HTML, CSS, JavaScript</p>
+            <p class="tools">Figma, Claude Code, Git e GitHub</p>
+          </dd>
+        </div>
+      </dl>
+
+      <section>
+        <h2>Il brief</h2>
+        <p>Mi serviva un posto dove mostrare i miei progetti di programmazione, soprattutto a chi assume sviluppatori junior. Lo volevo scuro e pulito, con un effetto che lo rendesse riconoscibile e una homepage che stesse tutta in una schermata, senza scorrere, come il menu di un videogioco. L’effetto doveva essere il dithering, che disegna le immagini con tanti puntini, ma alla fine non mi piaceva troppo. Ho scelto uno sfondo fatto di codice vero, che è anche parte dell’interfaccia: vicino a un link, il codice si muove e cambia per diventarne parte.</p>
+      </section>
+
+      <section>
+        <h2>Risultato</h2>
+        <p>Il muro dietro la homepage è il JavaScript del sito, in un grigio appena visibile. Attorno al mouse il codice si vede meglio e alcune lettere cambiano. Vicino a un link della barra in alto, come “Tutti i progetti”, diventa rosso, e quando il mouse è sul link le lettere si staccano e formano un anello con il nome del link. Su telefono la homepage scorre come una pagina normale e il muro si illumina sotto il dito.</p>
+
+        <figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="code-wall-phone.webp" width="960" height="1590">
+            <img src="code-wall.webp" width="1924" height="352" alt="Il muro di codice in tre momenti: il codice grigio si vede meglio attorno al mouse, diventa rosso quando il mouse si avvicina a “Tutti i progetti”, e delle lettere rosse formano un anello con scritto “Tutti i progetti” attorno al link" loading="lazy">
+          </picture>
+          <figcaption>Il codice attorno al mouse, vicino a un link e ad anello attorno al link</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Processo</h2>
+        <ol class="steps">
+          <li>Ho scelto le basi: sfondo scuro, grigi, un solo colore d’accento, Plus Jakarta Sans per i testi e Cakra per i titoli.</li>
+          <li>Ho imparato Figma da zero e ci ho disegnato la homepage: barra in alto, introduzione e schede dei progetti con un semplice screenshot.</li>
+          <li>Ho provato diverse idee per uno sfondo in movimento sulla homepage e ho scelto il codice.</li>
+          <li>Ho trasformato il design di Figma in un sito con Claude Code.</li>
+          <li>Ho provato diversi font per il muro di codice e ho scelto Source Code Pro, perché mi piace e ha i veri simboli fonetici per la pronuncia sotto il mio nome.</li>
+          <li>Ho aggiunto una pagina per ogni progetto, poi ho modificato tutto il sito molte volte, in Claude Code e Visual Studio Code, finché i dettagli non erano a posto.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Come ho usato l’IA</h2>
+        <p>Ho disegnato il sito in Figma, poi ho usato Claude Code per trasformare il design in un sito in HTML, CSS e JavaScript. La prima versione funzionante è stata pronta in un giorno.</p>
+        <p>Dopo sono arrivate molte modifiche. Guardavo il sito nel browser, decidevo cosa cambiare e lo cambiavo con Claude Code o direttamente in Visual Studio Code. Così sono arrivato alla versione finale di colori, font, barra in alto e schede dei progetti.</p>
+      </section>
+
+      <section>
+        <h2>Riflessioni</h2>
+        <div class="pair">
+          <div class="for">
+            <h3>Cosa ho imparato</h3>
+            <ul>
+              <li>Conosco bene Illustrator, quindi Figma mi è sembrato familiare, tranne l’auto layout, per cui ho dovuto smanettare un po’.</li>
+            </ul>
+          </div>
+          <div class="divider"></div>
+          <div class="against">
+            <h3>Cosa non ha funzionato</h3>
+            <ul>
+              <li>Per un mese il piano era il dithering, ma l’ho abbandonato quando ho iniziato a lavorarci.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <!-- project.js puts the repo's link, once the repo is public, and the song above this, and the next project in here. Without JavaScript this leads back to the list -->
+        <a class="next" href="../#projects">
+          <span class="kicker">Prossimo progetto</span>
+          <span class="next-title">Tutti i progetti</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../project.js"></script>
+  <span id="ready" hidden></span>
+</body>
+</html>

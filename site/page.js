@@ -10,7 +10,10 @@ const REST_DELAY = 80;
 const ARRIVED_AFTER = 2500;
 
 // the first one is in the page itself, and it's the only one visitors with motion turned off see
-const doings = ["studying Applied AI", "building web tools", "automating my weekly groceries", "designing this site", "modelling my Steam library", "tinkering with Home Assistant", "avoiding overfitting"];
+const doings = say(
+  ["studying Applied AI", "building web tools", "automating my weekly groceries", "designing this site", "modelling my Steam library", "tinkering with Home Assistant", "avoiding overfitting"],
+  ["studiando IA applicata", "creando web tools", "automatizzando la spesa settimanale", "progettando questo sito", "analizzando la mia libreria Steam", "smanettando con Home Assistant", "evitando l’overfitting"],
+);
 
 const home = document.querySelector(".home");
 const list = document.querySelector(".list");
@@ -54,7 +57,7 @@ function thumbnailOf(project, tag, lazy) {
   const image = element("img");
   // set first, so a picture that can wait really does
   if (lazy) image.loading = "lazy";
-  Object.assign(image, { src, width, height, alt: project.alt });
+  Object.assign(image, { src: root + src, width, height, alt: project.alt });
   thumbnail.append(image);
   return thumbnail;
 }
@@ -101,7 +104,7 @@ function renderCards() {
       if (index) cards.append(element("div", "divider"));
       cards.append(cardOf(project));
     });
-  const onward = element("a", "onward", "All my projects");
+  const onward = element("a", "onward", say("All my projects", "Tutti i progetti"));
   onward.href = "#projects";
   onward.append(arrowOf({ page: true }));
   onward.addEventListener("click", toggleList);
@@ -171,10 +174,10 @@ function headsForPreview({ clientX, clientY, timeStamp }) {
 
 /** Make the preview's two links once, before the wall looks for the links its code answers to. Every project then uses the same two. */
 function renderPreviewLinks() {
-  for (const label of ["Site", "GitHub"]) {
+  for (const [name, label] of [["Site", say("Site", "Sito")], ["GitHub", "GitHub"]]) {
     const link = element("a", "reactive");
     link.append(element("span", "label trim", label), arrowOf({}));
-    link.dataset.name = label;
+    link.dataset.name = name;
     link.hidden = true;
     preview.querySelector(".links").append(link);
   }
@@ -237,7 +240,7 @@ function swapImage(project) {
 function warmPictures() {
   if (flow.matches || warmed) return;
   warmed = true;
-  for (const project of shownProjects) new Image().src = (project.small || project.picture).src;
+  for (const project of shownProjects) new Image().src = root + (project.small || project.picture).src;
 }
 
 // --- screens ---

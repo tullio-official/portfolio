@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="it" class="background-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spam detection | Tullio Bordone</title>
+<meta name="description" content="Un modello di machine learning che distingue gli SMS di spam da quelli normali.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<!-- what apps show when someone shares the link. set-address.py writes the site's address in here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tullio Bordone">
+<meta property="og:title" content="spam detection | Tullio Bordone">
+<meta property="og:description" content="Un modello di machine learning che distingue gli SMS di spam da quelli normali.">
+<meta property="og:url" content="https://tulliobordone.com/it/spam-detection/">
+<link rel="canonical" href="https://tulliobordone.com/it/spam-detection/">
+<link rel="alternate" hreflang="en" href="https://tulliobordone.com/spam-detection/">
+<link rel="alternate" hreflang="it" href="https://tulliobordone.com/it/spam-detection/">
+<link rel="alternate" hreflang="x-default" href="https://tulliobordone.com/spam-detection/">
+<meta property="og:image" content="https://tulliobordone.com/spam-detection/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="spam detection, con i punteggi dei suoi due modelli nel terminale">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../code.css">
+<link rel="stylesheet" href="../../project.css">
+<!-- what the first screen needs, the heaviest last -->
+<link rel="preload" href="../../fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/cakra/cakra.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the first paint waits until the page is whole, so the picture and the title can travel here from the page before -->
+<link rel="expect" href="#ready" blocking="render">
+<!-- the page's own background: the homepage's wall, and the words this page puts on it -->
+<script src="../../wall.js" defer></script>
+<script src="../../spam-detection/background.js" defer></script>
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <canvas class="wall"></canvas>
+    <canvas class="overlay"></canvas>
+  </div>
+  <div class="page">
+    <header class="topbar"><a class="name trim" href="../">Tullio Bordone</a><a href="../../spam-detection/" hreflang="en" lang="en">English</a></header>
+    <script src="../../projects.js"></script>
+    <script src="../../site.js"></script>
+
+    <main class="study">
+      <h1 class="trim drawn" data-drawn="spam detectioN"><span>spam detection</span></h1>
+      <!-- project.js fills these in from "tags" in projects.js -->
+      <ul class="pills tags" aria-label="Argomenti"></ul>
+      <p class="lede">Un modello di machine learning che legge un SMS e dice se è spam o un messaggio&nbsp;normale.</p>
+
+      <nav class="lead-links" aria-label="Link del progetto">
+        <a href="https://github.com/tullio-official/spam-detection" target="_blank" rel="noopener">Vedi il codice su GitHub ↗</a>
+      </nav>
+
+      <figure class="shot lead">
+        <picture>
+          <source media="(max-width: 720px)" srcset="../../spam-detection/run-phone.webp" width="1080" height="1528">
+          <img src="../../spam-detection/run.webp" width="1920" height="1280" alt="La fine di un’esecuzione nel terminale: una tabella con gli stessi punteggi per Naive Bayes e Logistic Regression, poi un messaggio su un premio etichettato come spam e un messaggio su un pranzo etichettato come ham" fetchpriority="high">
+        </picture>
+        <figcaption>Un’esecuzione nel terminale: i punteggi di entrambi i modelli sul set di test, poi le etichette che il programma dà a due messaggi nuovi, spam e normale (“ham”)</figcaption>
+      </figure>
+
+      <dl class="info">
+        <div>
+          <dt>Contesto</dt>
+          <dd>Corso universitario di natural language processing</dd>
+        </div>
+        <div>
+          <dt>Ruolo</dt>
+          <dd>Progetto individuale</dd>
+        </div>
+        <div>
+          <dt>Periodo</dt>
+          <dd>Luglio 2026</dd>
+        </div>
+        <div>
+          <dt>Realizzato con</dt>
+          <dd>
+            <p>Python</p>
+            <p class="tools">pandas, spaCy, scikit-learn, Git e GitHub</p>
+          </dd>
+        </div>
+      </dl>
+
+      <section>
+        <h2>Il brief</h2>
+        <p>Un sistema che impara da una raccolta di messaggi già etichettati come spam o normali. Prima viene testato su messaggi che non ha mai visto, poi etichetta quelli nuovi. Il brief del progetto chiedeva di usare prima un dataset piccolo e poi uno più grande. Oltre a quello che chiedeva il brief, ho addestrato due modelli invece di uno, Naive Bayes e Logistic Regression, e il programma sceglie da solo il migliore.</p>
+      </section>
+
+      <section>
+        <h2>Risultato</h2>
+        <p>Su 1.115 messaggi che non aveva mai visto, il programma ha trovato 116 dei 149 messaggi di spam e ha segnalato per errore 1 dei 966 normali. I due modelli hanno ottenuto gli stessi punteggi, quindi usa Naive Bayes, il più semplice e veloce. Altri esempi di spam lo aiuterebbero probabilmente più di un modello più grande, perché qui a fare la differenza è stata la quantità di dati.</p>
+      </section>
+
+      <section>
+        <h2>Processo</h2>
+        <ol class="steps">
+          <li>Ho scelto il dataset e l’approccio: una raccolta pubblica di SMS in inglese, due modelli da confrontare e TF-IDF per trasformare le parole in numeri.</li>
+          <li>Ho scritto il codice in Python, un passo alla volta: caricare e contare i messaggi, pulire il testo con spaCy e dividerlo in un set di addestramento e uno di test.</li>
+          <li>Ho addestrato entrambi i modelli due volte, prima su una piccola parte dei messaggi e poi su tutti, per vedere quanto la quantità di dati cambia il risultato.</li>
+          <li>Ho testato entrambi su messaggi che non avevano mai visto durante l’addestramento, e ho aggiunto una piccola funzione che etichetta ogni nuovo messaggio come spam o no.</li>
+          <li>Ho scritto una relazione sulle scelte e sui risultati.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Riflessioni</h2>
+        <div class="pair">
+          <div class="for">
+            <h3>Cosa ho imparato</h3>
+            <ul>
+              <li>Più dati hanno aiutato più di un modello migliore: sulla parte piccola un modello trovava il 13% dello spam e l’altro l’1%, mentre sul dataset completo entrambi ne trovavano circa l’80%.</li>
+              <li>Guardare solo l’accuratezza qui è fuorviante, perché un modello che considera normale ogni messaggio ha già ragione l’87% delle volte.</li>
+              <li>I due modelli sono arrivati esattamente agli stessi punteggi, quindi bastava il più semplice.</li>
+            </ul>
+          </div>
+          <div class="divider"></div>
+          <div class="against">
+            <h3>Cosa non ha funzionato</h3>
+            <ul>
+              <li>Conosce solo le parole che ha visto durante l’addestramento, quindi uno spam scritto in modo nuovo o in un’altra lingua lo ingannerebbe.</li>
+              <li>È stato testato solo su messaggi della stessa raccolta, quindi con messaggi reali i numeri potrebbero essere diversi.</li>
+              <li>Circa il 20% dei messaggi di spam passa ancora.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <!-- project.js puts the repo's link, once the repo is public, and the song above this, and the next project in here. Without JavaScript this leads back to the list -->
+        <a class="next" href="../#projects">
+          <span class="kicker">Prossimo progetto</span>
+          <span class="next-title">Tutti i progetti</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../project.js"></script>
+  <span id="ready" hidden></span>
+</body>
+</html>

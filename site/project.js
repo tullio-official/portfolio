@@ -18,10 +18,10 @@ function renderCodeLink() {
   let links = document.querySelector(".lead-links");
   if (links?.querySelector(`a[href="${here.repo}"]`)) return;
   if (!links) {
-    links = Object.assign(document.createElement("nav"), { className: "lead-links", ariaLabel: "Project links" });
+    links = Object.assign(document.createElement("nav"), { className: "lead-links", ariaLabel: say("Project links", "Link del progetto") });
     lede.after(links);
   }
-  links.append(Object.assign(document.createElement("a"), { href: here.repo, target: "_blank", rel: "noopener", textContent: "See the code on GitHub ↗" }));
+  links.append(Object.assign(document.createElement("a"), { href: here.repo, target: "_blank", rel: "noopener", textContent: say("See the code on GitHub ↗", "Vedi il codice su GitHub ↗") }));
 }
 
 /** Start the end of the page with the project's repo, once it's public. */
@@ -38,12 +38,12 @@ function renderSong() {
   const next = document.querySelector(".next");
   if (!title || !artist || !link || !next) return;
   const picture = cover ? `<img class="cover" src="${root}${cover}" width="300" height="300" alt="" loading="lazy">` : `<span class="cover record"></span>`;
-  next.insertAdjacentHTML("beforebegin", `<div class="song"><p class="kicker">On repeat while coding</p><a href="${link}" target="_blank" rel="noopener">${picture}<span class="words"><span class="track"></span><span class="artist"></span></span><span class="listen"><img src="${root}spotify.svg" width="88" height="24" alt="" loading="lazy"><span>Listen on Spotify ↗</span></span></a></div>`);
+  next.insertAdjacentHTML("beforebegin", `<div class="song"><p class="kicker">${say("On repeat while coding", "On repeat mentre programmavo")}</p><a href="${link}" target="_blank" rel="noopener">${picture}<span class="words"><span class="track"></span><span class="artist"></span></span><span class="listen"><img src="${root}spotify.svg" width="88" height="24" alt="" loading="lazy"><span>${say("Listen on Spotify ↗", "Ascolta su Spotify ↗")}</span></span></a></div>`);
   const words = next.previousElementSibling.querySelector(".words");
   words.querySelector(".track").textContent = title;
   // a line can break between two artists, not inside a name
   words.querySelector(".artist").textContent = artist.replace(/(?<!,) /g, "\u00a0");
-  if (lang) words.lang = lang;
+  words.lang = lang || "en";
 }
 
 /** End the page with the top of the next one: its title and the start of its picture. */
@@ -53,7 +53,7 @@ function renderNext() {
   if (!next || !link) return;
   const { src, width, height } = next.picture;
   const closer = next.phone ? `<source media="${phone.media}" srcset="${root}${next.phone.src}" width="${next.phone.width}" height="${next.phone.height}">` : "";
-  link.href = root + next.page;
+  link.href = pages + next.page;
   const title = link.querySelector(".next-title");
   title.classList.add("drawn");
   title.dataset.drawn = next.display;
@@ -86,7 +86,7 @@ function playDemos() {
 function enlargePictures() {
   if (phone.matches) return;
   const viewer = Object.assign(document.createElement("dialog"), { className: "viewer" });
-  viewer.setAttribute("aria-label", "Large picture");
+  viewer.setAttribute("aria-label", say("Large picture", "Immagine ingrandita"));
   document.body.append(viewer);
   let small = null;
   /** Swap the small picture and the large one, growing one into the other where the browser can. */
@@ -111,7 +111,7 @@ function enlargePictures() {
     const button = Object.assign(document.createElement("button"), { type: "button", className: "enlarge" });
     const turned = image.closest(".diagram") !== null;
     const holder = image.closest("picture, .sheet") || image;
-    button.setAttribute("aria-label", `See it larger: ${image.alt}`);
+    button.setAttribute("aria-label", `${say("See it larger", "Ingrandisci")}: ${image.alt}`);
     holder.replaceWith(button);
     button.append(holder);
     button.addEventListener("click", () => {
@@ -189,7 +189,10 @@ async function switchBackground({ ready, show, open, close }) {
 /** Bring the O to life. Its dot is the background at rest: beside it a few words say what a click does, and when the whole background comes out it opens into a ring. */
 function bringToLife(control) {
   const NAME = control.getAttribute("aria-label").toLowerCase();
-  const TEXTS = { on: `Turn off\n${NAME}`, off: `Turn on\n${NAME}` };
+  const TEXTS = { on: `${say("Turn off", "Spegni il")}\n${NAME}`, off: `${say("Turn on", "Accendi il")}\n${NAME}` };
+  // where the arrow beside the words starts and where it turns, in its own drawing: just past the longer line, which is the name
+  const START = 2.2 + 6.48 * NAME.length;
+  const TURN = START + 6;
   const FORM_TIME = 0.5;
   const SHUFFLE_TIME = 0.4;
   // how many letters are still changing behind the first one
@@ -206,7 +209,7 @@ function bringToLife(control) {
 
   const canvas = Object.assign(document.createElement("canvas"), { className: "dot", width: 0, height: 0 });
   const context = canvas.getContext("2d");
-  control.insertAdjacentHTML("beforeend", '<span class="hint" aria-hidden="true"><span class="words"></span><svg class="arrow left" viewBox="0 0 67 16.5"><path d="M3.35 10.85 0.7 13.5l2.65 2.65M0.7 13.5H66.5V1H60.5" /></svg><svg class="arrow down" viewBox="0 0 16 32"><path d="M0 8.5H8V30M4 26l4 4 4-4" /></svg></span>');
+  control.insertAdjacentHTML("beforeend", `<span class="hint" aria-hidden="true"><span class="words"></span><svg class="arrow left" viewBox="0 0 ${TURN + 0.5} 16.5"><path d="M3.35 10.85 0.7 13.5l2.65 2.65M0.7 13.5H${TURN}V1H${START}" /></svg><svg class="arrow down"><path d="M0 8.5H8.65" /><line x1="8" y1="8.5" x2="8" y2="100%" /><svg y="100%" overflow="visible"><path d="M4 -4 8 0l4 -4" /></svg></svg></span>`);
   const hint = control.querySelector(".hint");
   const words = hint.querySelector(".words");
   const code = String(bringToLife).replace(/\s+/g, "");

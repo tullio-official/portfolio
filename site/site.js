@@ -8,6 +8,11 @@ const GITHUB = "https://github.com/tullio-official";
 // GitHub's own mark, and an envelope drawn to go with it: both solid, on the same 16 × 16 grid
 const GITHUB_MARK = `<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>`;
 const ENVELOPE = `<svg class="icon envelope" viewBox="0 0 16 16" aria-hidden="true"><mask id="envelope-flap"><rect width="16" height="16" fill="#fff"/><path d="M1.5 4 8 8.6 14.5 4" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></mask><rect x="0.5" y="2.25" width="15" height="11.5" rx="2" mask="url(#envelope-flap)"/></svg>`;
+// the flags are as big as the envelope. Their red is written out, so it stays when the accent changes
+const FLAGS = {
+  en: `<svg class="icon flag" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="flag-shape"><rect x="0.5" y="2.25" width="15" height="11.5" rx="2"/></clipPath><clipPath id="flag-turn"><path d="M8 8h7.5v5.75zM8 8v5.75H.5zM8 8H.5V2.25zM8 8V2.25h7.5z"/></clipPath><g clip-path="url(#flag-shape)"><path fill="#2347a5" d="M0 0h16v16H0z"/><path stroke="#ededed" stroke-width="2.3" d="m.5 2.25 15 11.5m0-11.5-15 11.5"/><path stroke="#f5333f" stroke-width="1.53" clip-path="url(#flag-turn)" d="m.5 2.25 15 11.5m0-11.5-15 11.5"/><path stroke="#ededed" stroke-width="3.83" d="M8 0v16M0 8h16"/><path stroke="#f5333f" stroke-width="2.3" d="M8 0v16M0 8h16"/></g></svg>`,
+  it: `<svg class="icon flag" viewBox="0 0 16 16" aria-hidden="true"><path fill="#ededed" d="M4.5 2.25h7v11.5h-7z"/><path fill="#0b9a4f" d="M5.5 2.25v11.5h-3a2 2 0 0 1-2-2v-7.5a2 2 0 0 1 2-2z"/><path fill="#f5333f" d="M10.5 2.25h3a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-3z"/></svg>`,
+};
 const FONT_PATIENCE = 3000;
 // the wall where the page scrolls over it: on phones a smaller focus under the finger, and room at the bottom for when the address bar slides away
 const PHONE_LENS = 140;
@@ -21,6 +26,9 @@ const steadyDensity = navigator.vendor.startsWith("Apple");
 const seen = { zoom: recall(), density: devicePixelRatio, inner: innerWidth, outer: outerWidth };
 
 const root = new URL(".", document.currentScript.src).href;
+// the Italian pages sit under it/, with the same addresses there as the English ones
+const italian = document.documentElement.lang === "it";
+const pages = italian ? `${root}it/` : root;
 const stage = document.querySelector(".stage");
 const topbar = document.querySelector(".topbar");
 const stillness = matchMedia("(prefers-reduced-motion: reduce)");
@@ -29,6 +37,18 @@ const flow = matchMedia("(max-width: 1023px)");
 const phone = matchMedia("(max-width: 720px)");
 let windowScale = 1;
 const layout = { scale: 1, width: FRAME_WIDTH, height: FRAME_HEIGHT, frameLeft: 0, fixed: false };
+
+// --- language ---
+
+/** Return the words for the language of this page. The pages have their own words in them; these are the ones the scripts add. */
+function say(english, inItalian) {
+  return italian ? inItalian : english;
+}
+
+/** On an Italian page, put what projects.js has in Italian in place of the English. */
+function translateProjects() {
+  if (italian) projects.forEach((project) => Object.assign(project, project.italian));
+}
 
 // --- math ---
 
@@ -171,21 +191,32 @@ function layStill(scale) {
 
 // --- top bar ---
 
+/** Return the address of this same page in the other language. */
+function otherLanguage() {
+  const page = location.pathname.slice(new URL(root).pathname.length);
+  return root + (italian ? page.replace(/^it\//, "") : `it/${page}`);
+}
+
 /** Fill in the top bar around the plain name link each page starts with. */
 function renderBar() {
+  const [code, language] = italian ? ["en", "English"] : ["it", "Italiano"];
   topbar.innerHTML = `
     <div class="who">
-      <a class="name trim" href="${root}">Tullio Bordone</a>
-      <p class="ipa" lang="it-fonipa" title="How to say my name">[ˈtul.ljo borˈdoː.ne]</p>
+      <a class="name trim" href="${pages}">Tullio Bordone</a>
+      <p class="ipa" lang="it-fonipa" title="${say("How to say my name", "Come si pronuncia il mio nome")}">[ˈtul.ljo borˈdoː.ne]</p>
     </div>
     <nav class="nav">
-      <a class="reactive all-projects" href="${root}#projects">
-        <span class="label trim"><span class="long">All my projects</span><span class="short">Projects</span><span class="shut">Close</span></span>
-        <span class="count" aria-label="${shownProjects.length} projects"><span class="trim">${shownProjects.length}</span></span>
+      <a class="reactive all-projects" href="${pages}#projects">
+        <span class="label trim"><span class="long">${say("All my projects", "Tutti i progetti")}</span><span class="short">${say("Projects", "Progetti")}</span><span class="shut">${say("Close", "Chiudi")}</span></span>
+        <span class="count" aria-label="${shownProjects.length} ${say("projects", "progetti")}"><span class="trim">${shownProjects.length}</span></span>
       </a>
       <a class="reactive" href="${GITHUB}" target="_blank" rel="noopener" title="GitHub"><span class="label">${GITHUB_MARK}<span class="unseen">GitHub</span></span></a>
       <a class="reactive" href="mailto:${EMAIL}" title="${EMAIL}"><span class="label">${ENVELOPE}<span class="unseen">Email</span></span></a>
+      <a class="reactive language" href="${otherLanguage()}" hreflang="${code}" lang="${code}" title="${language}"><span class="label">${FLAGS[code]}<span class="unseen">${language}</span></span></a>
     </nav>`;
+  // with the list open, the other language opens with it too
+  const other = topbar.querySelector(".language");
+  other.addEventListener("click", () => (other.hash = location.hash));
 }
 
 // --- titles ---
@@ -227,12 +258,12 @@ function renderPills(list, names) {
 
 // --- from one page to the next ---
 
-/** Return the project whose page is at an address. */
+/** Return the project whose page is at an address, in either language. */
 function projectAt(address) {
   if (!address) return undefined;
   const { origin, pathname } = new URL(address, location.href);
-  const path = pathname.replace(/index\.html$/, "");
-  return origin === location.origin ? projects.find((project) => project.page && new URL(project.page, root).pathname === path) : undefined;
+  const page = pathname.replace(/index\.html$/, "").slice(new URL(root).pathname.length).replace(/^it\//, "");
+  return origin === location.origin && page ? projects.find((project) => project.page === page) : undefined;
 }
 
 /** Return the project after this one in the list, coming round to the first after the last. */
@@ -245,6 +276,8 @@ function nextOf(project) {
 /** Return the project two pages have in common: the one you open, the one you leave, or the next project one of them ends with. */
 function sharedProject(from, to) {
   if (!from || !to) return from || to;
+  // the same page in the other language, so its title and picture stay where they are
+  if (from === to) return to;
   if (nextOf(from) === to) return to;
   return nextOf(to) === from ? from : undefined;
 }
@@ -313,6 +346,7 @@ addEventListener("pagereveal", (event) => carry(event.viewTransition, sharedProj
 // --- start ---
 
 fit();
+translateProjects();
 renderBar();
 watchCakra();
 prepareNextPages();

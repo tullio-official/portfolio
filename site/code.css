@@ -226,6 +226,9 @@ a {
   text-shadow: var(--halo);
 }
 
+/* without JavaScript, the other language is a plain link at the end of the bar */
+.topbar > .name + a { margin-left: auto; }
+
 .nav {
   flex: 1 0 0;
   min-width: 1px;
@@ -238,6 +241,9 @@ a {
 /* GitHub and email are two solid icons of one kind, a little closer to each other than to "All my projects", as a pair */
 .nav .all-projects { margin-right: 8px; }
 
+/* or the single "i" of "Tutti i progetti" runs into the word before it */
+html:lang(it) .all-projects .label { word-spacing: 0.1em; }
+
 .nav .icon {
   display: block;
   width: 18px;
@@ -245,8 +251,9 @@ a {
   fill: currentColor;
 }
 
-/* a touch bigger: it's shorter than the round GitHub mark */
-.nav .envelope {
+/* a touch bigger: they're shorter than the round GitHub mark */
+.nav .envelope,
+.nav .flag {
   width: 20px;
   height: 20px;
 }
@@ -280,6 +287,19 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* the names of the languages are longer than the icons', so their ring is a little bigger. It goes by the link's width and the label's height */
+.nav .language {
+  margin: 0 -3px;
+  padding: 0 3px;
+}
+
+.language .label {
+  margin: -3px 0;
+  padding: 3px 0;
+}
+
+.language::after { inset: -10px -9px; }
 
 /* the short label is for phones, where "All my projects" doesn't fit beside the name. There it also closes the list */
 .label .short,
@@ -551,10 +571,11 @@ a {
 
 /* on short windows the preview narrows as one block, so its picture gives up height and it all still fits under the top bar */
 .preview {
+  --text-room: 66.2px;
   display: flex;
   flex-direction: column;
   gap: 24px;
-  width: min(100%, calc((var(--stage-height, 900px) - 320px) * 1.62));
+  width: min(100%, calc((var(--stage-height, 900px) - 254px - var(--text-room)) * 1.62));
 }
 
 .peek {
@@ -563,11 +584,14 @@ a {
   gap: 24px;
 }
 
+/* the longest Italian text has one line more */
+html:lang(it) .preview { --text-room: 88.2px; }
+
 /* always as tall as the longest text, three lines, and a hair more: scaled lines can round to a sliver over 66px,
    and that's enough to move every row while you go over them */
 .preview .text {
   max-width: 560px;
-  min-height: 66.2px;
+  min-height: var(--text-room);
   font-size: 16px;
   line-height: 22px;
   color: var(--secondary);
@@ -853,6 +877,11 @@ a.row { cursor: pointer; }
   /* room for the changing line at its longest, so the cards don't jump when it changes */
   .now { min-height: 96px; }
 
+  /* in Italian it needs a third line sooner, before the smaller letters of phones */
+  @media (min-width: 721px) and (max-width: 800px) {
+    html:lang(it) .now { min-height: 144px; }
+  }
+
   /* one card under the other: its picture on the left, its title and words beside it */
   .cards {
     display: flex;
@@ -999,10 +1028,22 @@ a.row { cursor: pointer; }
 
   .nav .all-projects { margin-right: 0; }
   .nav .icon { width: 17px; height: 17px; }
-  .nav .envelope { width: 19px; height: 19px; }
+  .nav .envelope,
+  .nav .flag { width: 19px; height: 19px; }
+
+  /* the row is full, so the flag goes on the line of the pronunciation, under the envelope */
+  .nav { position: relative; }
+
+  .nav .language {
+    position: absolute;
+    z-index: 1;
+    top: 24px;
+    right: 0;
+  }
 
   .reactive { font-size: min(15px, 4.4vw); }
   .reactive::after { inset: -16px -10px; }
+  .language::after { inset: -4px -11px -24px; }
   .count { display: none; }
 
   .label .long { display: none; }

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="it" class="background-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>osmi workplace clusters | Tullio Bordone</title>
+<meta name="description" content="Uno studio per i team HR. Divide in gruppi 1.146 dipendenti del settore tech in base alle loro risposte a un sondaggio sulla salute mentale.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<!-- what apps show when someone shares the link. set-address.py writes the site's address in here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tullio Bordone">
+<meta property="og:title" content="osmi workplace clusters | Tullio Bordone">
+<meta property="og:description" content="Uno studio per i team HR. Divide in gruppi 1.146 dipendenti del settore tech in base alle loro risposte a un sondaggio sulla salute mentale.">
+<meta property="og:url" content="https://tulliobordone.com/it/osmi-workplace-clusters/">
+<link rel="canonical" href="https://tulliobordone.com/it/osmi-workplace-clusters/">
+<link rel="alternate" hreflang="en" href="https://tulliobordone.com/osmi-workplace-clusters/">
+<link rel="alternate" hreflang="it" href="https://tulliobordone.com/it/osmi-workplace-clusters/">
+<link rel="alternate" hreflang="x-default" href="https://tulliobordone.com/osmi-workplace-clusters/">
+<meta property="og:image" content="https://tulliobordone.com/it/osmi-workplace-clusters/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="osmi workplace clusters, con un grafico a punti di dipendenti del settore tech in gruppi colorati che si toccano">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../code.css">
+<link rel="stylesheet" href="../../project.css">
+<!-- what the first screen needs, the heaviest last -->
+<link rel="preload" href="../../fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/cakra/cakra.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the first paint waits until the page is whole, so the picture and the title can travel here from the page before -->
+<link rel="expect" href="#ready" blocking="render">
+<!-- the homepage's code wall. For words of its own, a page brings a background.js like spam detection's, in place of the script at the end -->
+<script src="../../wall.js" defer></script>
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <canvas class="wall"></canvas>
+    <canvas class="overlay"></canvas>
+  </div>
+  <div class="page">
+    <header class="topbar"><a class="name trim" href="../">Tullio Bordone</a><a href="../../osmi-workplace-clusters/" hreflang="en" lang="en">English</a></header>
+    <script src="../../projects.js"></script>
+    <script src="../../site.js"></script>
+
+    <main class="study">
+      <h1 class="trim drawn" data-drawn="osmi workplace clusters"><span>osmi workplace clusters</span></h1>
+      <!-- project.js fills these in from "tags" in projects.js -->
+      <ul class="pills tags" aria-label="Argomenti"></ul>
+      <p class="lede">Uno studio che divide in gruppi i dipendenti del settore tech in base alle loro risposte a un sondaggio sulla salute mentale, per mostrare a un team HR da dove&nbsp;partire.</p>
+
+      <nav class="lead-links" aria-label="Link del progetto">
+        <a href="https://github.com/tullio-official/osmi-workplace-clusters" target="_blank" rel="noopener">Vedi il codice su GitHub ↗</a>
+      </nav>
+
+      <figure class="shot lead">
+        <picture>
+          <source media="(max-width: 720px)" srcset="groups-phone.svg" width="1080" height="1350">
+          <img src="groups.svg" width="1920" height="1280" alt="Grafico a punti di 1.146 dipendenti del settore tech in quattro gruppi che si toccano: 236 senza disturbi mentali che si sentono al sicuro a parlare di salute mentale, 251 senza disturbi mentali che non si sentono al sicuro, 275 con un disturbo mentale che si sentono al sicuro e 384 con un disturbo mentale che non si sentono al sicuro" fetchpriority="high">
+        </picture>
+        <figcaption>I 1.146 dipendenti in due dimensioni con la PCA, un punto per ogni dipendente, colorati per cluster</figcaption>
+      </figure>
+
+      <dl class="info">
+        <div>
+          <dt>Contesto</dt>
+          <dd>Corso universitario di machine learning non supervisionato</dd>
+        </div>
+        <div>
+          <dt>Ruolo</dt>
+          <dd>Progetto individuale</dd>
+        </div>
+        <div>
+          <dt>Periodo</dt>
+          <dd>Ottobre 2026</dd>
+        </div>
+        <div>
+          <dt>Realizzato con</dt>
+          <dd>
+            <p>Python</p>
+            <p class="tools">pandas, scikit-learn, Matplotlib, Jupyter, Git e GitHub</p>
+          </dd>
+        </div>
+      </dl>
+
+      <section>
+        <h2>Il brief</h2>
+        <p>Il dataset era il sondaggio OSMI Mental Health in Tech del 2016, a cui hanno risposto 1.433 persone che lavorano nel settore tech. Di queste ho tenuto i 1.146 dipendenti. Era difficile da usare, perché mancavano molte risposte e alcuni campi, come il genere, erano a testo libero. Il brief del progetto chiedeva di dividere i dipendenti in cluster, cioè gruppi, in base alle risposte, mostrare i gruppi in un’immagine semplice, descriverli uno per uno e suggerire da dove dovrebbe partire un programma del team HR per la salute mentale. Oltre a quello che chiedeva il brief, ho controllato se i gruppi reggono con altri seed casuali e con un secondo metodo di clustering, e ho tenuto età, genere, paese e ruolo fuori dal clustering, così nessun gruppo si basa sull’identità.</p>
+      </section>
+
+      <section>
+        <h2>Risultato</h2>
+        <p>Il team HR dovrebbe partire dal gruppo più grande: 384 persone, circa il 34% dei dipendenti, che hanno un disturbo mentale e non si sentono al sicuro a parlarne al lavoro. Per loro la procedura per chiedere un congedo dovrebbe essere chiara e riservata, e i responsabili dovrebbero ricevere una formazione. Entrambe le cose andrebbero offerte a tutti, perché dividere i dipendenti veri in base alla loro salute esporrebbe proprio le persone che il programma vuole proteggere.</p>
+        <p>I quattro gruppi si sovrappongono, ma aiutano comunque il team HR a decidere. Con due gruppi saprebbe solo chi ha un disturbo mentale, un dato sanitario su cui non dovrebbe agire direttamente. Quattro gruppi mostrano anche chi si sente al sicuro a parlarne, e questo un’azienda può cambiarlo. I gruppi stabiliscono cosa fare prima, non chi appartiene a quale gruppo, quindi non servono confini netti.</p>
+      </section>
+
+      <section>
+        <h2>Processo</h2>
+        <ol class="steps">
+          <li>Ho esplorato e pulito il sondaggio: ho scoperto perché mancavano così tante risposte, ho tolto i lavoratori autonomi perché non hanno un datore di lavoro, ho eliminato le età impossibili e ho ordinato a mano le risposte libere sul genere.</li>
+          <li>Ho scelto le domande con cui raggruppare le persone: solo quelle sul posto di lavoro attuale e sulla salute mentale del dipendente.</li>
+          <li>Ho scritto il codice in Python, in un notebook Jupyter: ho trasformato le risposte in numeri, raggruppato i dipendenti con k-means e disegnato i gruppi in due dimensioni con PCA e t-SNE.</li>
+          <li>Ho scelto quattro gruppi anche se il punteggio ne preferiva due, perché solo quattro distinguono le persone sia per la presenza di un disturbo mentale sia per quanto si sentono al sicuro a parlarne al lavoro.</li>
+          <li>Ho controllato quanto sono stabili i gruppi, con altri seed casuali e un secondo metodo di clustering.</li>
+          <li>Ho scritto una relazione che descrive ogni gruppo e suggerisce cosa potrebbe fare il team HR, basandomi sulle linee guida dell’OMS sulla salute mentale al lavoro.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Riflessioni</h2>
+        <div class="pair">
+          <div class="for">
+            <h3>Cosa ho imparato</h3>
+            <ul>
+              <li>La scelta delle domande ha deciso cosa mostrano i gruppi più di quanto abbia fatto l’algoritmo.</li>
+              <li>Il punteggio migliore non è sempre la risposta più utile: due gruppi avevano il punteggio più alto, ma dicevano solo chi ha un disturbo mentale.</li>
+              <li>La maggior parte delle risposte mancanti non era casuale: ad alcune persone il sondaggio non faceva proprio quelle domande.</li>
+            </ul>
+          </div>
+          <div class="divider"></div>
+          <div class="against">
+            <h3>Cosa non ha funzionato</h3>
+            <ul>
+              <li>I gruppi si sovrappongono molto, quindi tanti dipendenti stanno a metà tra due gruppi.</li>
+              <li>Il secondo metodo di clustering era d’accordo solo in parte, e metteva in un punto diverso il confine tra chi si sente al sicuro e chi no.</li>
+              <li>Il sondaggio è del 2016 e hanno risposto soprattutto uomini negli Stati Uniti, quindi probabilmente non rispecchia un’azienda reale.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <!-- project.js puts the repo's link, once the repo is public, and the song above this, and the next project in here. Without JavaScript this leads back to the list -->
+        <a class="next" href="../#projects">
+          <span class="kicker">Prossimo progetto</span>
+          <span class="next-title">Tutti i progetti</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../project.js"></script>
+  <script>addEventListener("DOMContentLoaded", () => startWall(true));</script>
+  <span id="ready" hidden></span>
+</body>
+</html>

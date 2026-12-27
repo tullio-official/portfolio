@@ -227,7 +227,7 @@ html:not(.cakra) .hole {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 1.396em;
+  width: auto;
   height: 0.344em;
   font-size: inherit;
   fill: none;
@@ -250,6 +250,11 @@ html:not(.cakra) .hole {
   .switch:hover .arrow { translate: -3px 0; }
 }
 
+/* the Italian title and its words are longer: the title goes on two lines before the words run out of the window */
+@media (max-width: 940px) {
+  html:lang(it) [data-switch] { max-width: 8em; }
+}
+
 /* with no room beside the title, it's above it and the arrow points down at the O */
 @media (max-width: 559px), (min-width: 721px) and (max-width: 767px) {
   .hint {
@@ -257,10 +262,9 @@ html:not(.cakra) .hole {
     right: calc(50% - 8px);
     left: auto;
     display: flex;
-    align-items: center;
     gap: 3px;
     width: auto;
-    height: 32px;
+    height: auto;
   }
 
   .hint .words {
@@ -276,9 +280,14 @@ html:not(.cakra) .hole {
     position: static;
     display: block;
     width: 16px;
-    height: 32px;
+    /* as long as it's drawn */
+    height: 30px;
     stroke-width: 1.3;
   }
+
+  /* "Questo" reaches further than "This", so the words go above both lines and the arrow comes down beside it */
+  html:lang(it) .hint { top: calc(50% - 1.217em - 42px); }
+  html:lang(it) .hint .down { height: calc(0.867em + 34px); }
 
   .switch:hover .arrow { translate: 0 3px; }
 }
@@ -581,6 +590,8 @@ html:not(.cakra) .next-title { --leading: 1.1em; }
 
 .study h2 {
   margin: 0;
+  /* a long one goes on two lines before it reaches the text beside it */
+  padding-right: 16px;
   font-size: calc(24px * var(--type));
   font-weight: 700;
   line-height: calc(30px * var(--type));
@@ -759,6 +770,7 @@ html:not(.cakra) .next-title { --leading: 1.1em; }
 
 /* what was on repeat: a card like the ones music players give, but it's only a link */
 .outro .song { align-items: center; }
+.outro .song .kicker { padding-right: 16px; }
 .outro .repo + .song { border-top: 0; }
 
 .song a {
@@ -919,6 +931,15 @@ html:not(.cakra) .next-title { --leading: 1.1em; }
   .bar-away .page .topbar { top: -4px; }
 
   .page .topbar::before { inset: 0; }
+
+  /* the bar that comes back has one row: the flag stays at the top of the page, like the pronunciation */
+  .page .language { transition: opacity 200ms, visibility 200ms; }
+
+  .bar-back .page .language,
+  .bar-away .page .language {
+    opacity: 0;
+    visibility: hidden;
+  }
 
   .study {
     --label: 0px;
